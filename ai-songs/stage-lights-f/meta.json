@@ -1,0 +1,12 @@
+{
+  "id": "stage-lights-f",
+  "title": "Stage Lights",
+  "subtitle": "AI 작곡 · 시티팝 · 한영 혼합",
+  "audio": "yue2-out/stage-10/stage-lights/f/audio.flac",
+  "audioBytes": 31027972,
+  "audioSeconds": 175,
+  "bpm": 108,
+  "key": "Dm",
+  "lines": 26,
+  "alignTop1": 0.913
+}

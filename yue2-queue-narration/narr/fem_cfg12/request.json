@@ -1,0 +1,9 @@
+{
+  "style": "female rapper, calm spoken-word rap, speaking voice not singing, steady monotone flow, clear articulation of every word, Korean lyrics, lo-fi hip hop beat, soft piano chords, minimal drums, 128 BPM",
+  "lyrics": "[Intro]\n\n[Verse]\n제 컴퓨터는 낡은 노트북이에요\n그래픽카드도 없고 램은 여덟 기가\n그런데 이 노래는 에이아이가 만들었죠\n삼 분짜리 곡을 단 몇 분 만에요\n\n[Verse]\n이 모델은 비싼 그래픽카드가 필요해요\n이십사 기가 메모리가 있어야 하거든요\n집에 있는 컴퓨터로는 어림도 없죠\n그래서 클라우드를 빌렸어요\n\n[Verse]\n런포드라는 곳에서 컴퓨터를 빌려요\n시간당 일 달러가 채 안 돼요\n쓴 만큼만 내고 끝나면 바로 꺼요\n곡 다섯 개에 이십 센트쯤 들었어요\n\n[Verse]\n설명란 링크로 가입해 보세요\n이 링크로 가입하면 저도 크레딧을 받죠\n광고 표기도 꼭 말씀드릴게요\n이제 직접 만들어 볼까요\n\n[Outro]\n",
+  "cot": "melody",
+  "seed": 2031,
+  "abc": "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=128\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Am\n% intro\nV: Vocal\nZ2|\nV: Ins\nZ2|\n% verse\nV: Vocal\n\"Am7\"e2e2e2e2e2e2e2z2|\"Fmaj7\"e2e2e2e2e2e2z4|\"Cmaj7\"e2e2e2e2e2e2e2z2|\"G\"e2e2e2e2e2e2e2z2|\nV: Ins\nZ4|\nV: Vocal\n\"Am7\"e2e2e2e2e2e2e2e2|\"Fmaj7\"e2e2e2e2e2e2e2e2|\"Cmaj7\"e2e2e2e2e2e2z4|\"G\"e2e2e2e2e2e2z4|\nV: Ins\nZ4|\n% verse\nV: Vocal\n\"Am7\"e2e2e2e2e2e2e2e2|\"Fmaj7\"e2e2e2e2e2e2e2e2|\"Cmaj7\"e2e2e2e2e2e2e2e2|\"G\"e2e2e2e2e2e2e2e2|\nV: Ins\nZ4|\nV: Vocal\n\"Am7\"e2e2e2e2e2e2e2z2|\"Fmaj7\"e2e2e2e2e2e2e2z2|\"Cmaj7\"e2e2e2e2e2e2z4|\"G\"e2e2e2e2e2e2z4|\nV: Ins\nZ4|\n% verse\nV: Vocal\n\"Am7\"e2e2e2e2e2e2e2e2|\"Fmaj7\"e2e2e2e2e2e2e2z2|\"Cmaj7\"e2e2e2e2e2e2z4|\"G\"e2e2e2e2e2z6|\nV: Ins\nZ4|\nV: Vocal\n\"Am7\"e2e2e2e2e2e2e2z2|\"Fmaj7\"e2e2e2e2e2e2z4|\"Cmaj7\"e2e2e2e2e2e2e2z2|\"G\"e2e2e2e2e2e2e2z2|\nV: Ins\nZ4|\n% verse\nV: Vocal\n\"Am7\"e2e2e2e2e2e2z4|\"Fmaj7\"e2e2e2e2e2e2z4|\"Cmaj7\"e2e2e2e2e2e2e2e2|\"G\"e2e2e2e2e2e2e2e2|\nV: Ins\nZ4|\nV: Vocal\n\"Am7\"e2e2e2e2e2e2z4|\"Fmaj7\"e2e2e2e2e2e2z4|\"Cmaj7\"e3e3e3e3e3z1|\"G\"e3e3e3e3e3z1|\nV: Ins\nZ4|\n% outro\nV: Vocal\nZ2|\nV: Ins\nZ2|\n",
+  "cfg_scale": 1.2,
+  "id": "narr-fem_cfg12"
+}

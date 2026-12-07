@@ -1,0 +1,72 @@
+{
+  "format": "yue2-studio-songs/1",
+  "exportedAt": "2026-11-09T13:24:50.605Z",
+  "songs": [
+    {
+      "format": "yue2-studio-song/1",
+      "name": "stage-lights",
+      "title": "Stage Lights",
+      "idea": "일본의 시티팝 느낌이 나는 가을 시티팝 한강변을 드라이빙하면서 밤의 불빛속에 달리는 느낌",
+      "preset": "citypop",
+      "style": "Korean, bright K-pop dance-pop, energetic female group vocals with stacked harmonies, punchy synth bass, snappy claps, sharp synth hooks, bouncy catchy chorus, glossy modern production, 120 BPM",
+      "lyrics": "[Intro]\n\n[Verse 1]\n네온 불빛 아래 번지는 밤\n발끝에 닿는 리듬이 불러\n망설임은 접어 두고서\n이 순간을 놓치지 말고\n\n[Pre-Chorus]\n심장이 먼저 대답해\n자 이제 불을 붙여 줘\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Verse 2]\n거울 속에 비친 내 눈빛\n어제보다 더 선명해서\n두려움은 뒤로 던지고\n한 걸음씩 앞서 걸어가\n\n[Pre-Chorus]\n심장이 먼저 대답해\n자 이제 불을 붙여 줘\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Bridge]\n숨 한 번 고르고\n다시 한 번 더\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Outro]\nShine on\n",
+      "abc": "",
+      "settings": {
+        "cot": "full",
+        "seed": 831001,
+        "variants": 4,
+        "cfg_scale": null,
+        "harmony": {
+          "on": true,
+          "strength": 8,
+          "section_strength": 6,
+          "outside_bonus": 3,
+          "follow_lyrics": true
+        },
+        "lora": {
+          "on": true,
+          "id": "yue2-slider-kpop",
+          "ar": 0.6
+        },
+        "solver": "midpoint",
+        "output_format": "flac",
+        "duration_seconds": null,
+        "abc_continue": false,
+        "transpose": 0
+      },
+      "requests": {
+        "runpod": {
+          "id": "stage-lights-a",
+          "style": "Korean, bright K-pop dance-pop, energetic female group vocals with stacked harmonies, punchy synth bass, snappy claps, sharp synth hooks, bouncy catchy chorus, glossy modern production, 120 BPM",
+          "lyrics": "[Intro]\n\n[Verse 1]\n네온 불빛 아래 번지는 밤\n발끝에 닿는 리듬이 불러\n망설임은 접어 두고서\n이 순간을 놓치지 말고\n\n[Pre-Chorus]\n심장이 먼저 대답해\n자 이제 불을 붙여 줘\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Verse 2]\n거울 속에 비친 내 눈빛\n어제보다 더 선명해서\n두려움은 뒤로 던지고\n한 걸음씩 앞서 걸어가\n\n[Pre-Chorus]\n심장이 먼저 대답해\n자 이제 불을 붙여 줘\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Bridge]\n숨 한 번 고르고\n다시 한 번 더\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Outro]\nShine on\n",
+          "cot": "full",
+          "seed": 831001,
+          "abc": null,
+          "cfg_scale": null
+        },
+        "studio": {
+          "style": "Korean, bright K-pop dance-pop, energetic female group vocals with stacked harmonies, punchy synth bass, snappy claps, sharp synth hooks, bouncy catchy chorus, glossy modern production, 120 BPM",
+          "lyrics": "[Intro]\n\n[Verse 1]\n네온 불빛 아래 번지는 밤\n발끝에 닿는 리듬이 불러\n망설임은 접어 두고서\n이 순간을 놓치지 말고\n\n[Pre-Chorus]\n심장이 먼저 대답해\n자 이제 불을 붙여 줘\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Verse 2]\n거울 속에 비친 내 눈빛\n어제보다 더 선명해서\n두려움은 뒤로 던지고\n한 걸음씩 앞서 걸어가\n\n[Pre-Chorus]\n심장이 먼저 대답해\n자 이제 불을 붙여 줘\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Bridge]\n숨 한 번 고르고\n다시 한 번 더\n\n[Chorus]\n반짝 반짝 빛나는 밤\nShine on 이 밤이 끝나도\n반짝 반짝 너와 나의 밤\nShine on 멈추지 마 우리\n\n[Outro]\nShine on\n",
+          "title": "Stage Lights",
+          "cot": "full",
+          "seed": 831001,
+          "harmony": {
+            "strength": 8,
+            "section_strength": 6,
+            "outside_bonus": 3,
+            "follow_lyrics": true
+          },
+          "adapters": [
+            {
+              "id": "yue2-slider-kpop",
+              "scales": {
+                "ar": 0.6
+              }
+            }
+          ]
+        }
+      },
+      "updatedAt": "2026-11-09T13:24:44.744Z"
+    }
+  ]
+}

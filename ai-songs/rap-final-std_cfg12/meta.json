@@ -1,0 +1,12 @@
+{
+  "id": "rap-final-std_cfg12",
+  "title": "YuE2 4090 없이 클라우드로 제작",
+  "subtitle": "AI 작곡",
+  "audio": "yue2-out/rap-final/std_cfg12/audio.flac",
+  "audioBytes": 31788469,
+  "audioSeconds": 179.2,
+  "bpm": 92,
+  "key": "D#m",
+  "lines": 30,
+  "alignTop1": 0.129
+}

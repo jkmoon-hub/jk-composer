@@ -1,0 +1,14 @@
+{
+  "badge": "광고 · 추천 링크 포함",
+  "lines": [
+    { "scene": "title" },
+    { "scene": "oldLaptop" }, { "scene": "aiSong" }, { "scene": "cloudBorrow" }, { "scene": "runpod" },
+    { "scene": "startRun" }, { "scene": "fiveSongs" }, { "scene": "stopWarn" }, { "scene": "filesVanish" },
+    { "scene": "hook", "v": 0 }, { "scene": "hook", "v": 1 }, { "scene": "hook", "v": 2 }, { "scene": "linkAd" },
+    { "scene": "honest" }, { "scene": "setupHard" }, { "scene": "secure" }, { "scene": "noGpu" },
+    { "scene": "fiveSongs" }, { "scene": "coffee" }, { "scene": "wobble" }, { "scene": "linkAd" },
+    { "scene": "hook", "v": 0 }, { "scene": "hook", "v": 1 }, { "scene": "hook", "v": 2 }, { "scene": "linkAd" },
+    { "scene": "hook", "v": 3 }, { "scene": "hook", "v": 1 }, { "scene": "hook", "v": 2 }, { "scene": "linkAd" },
+    { "scene": "thanks" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "style": "female vocal, bright energetic girl group voice, Korean and English lyrics, trendy K-pop house pop, four-on-the-floor kick, synth bass, electric piano, warm synth pad, catchy hook, upbeat, 124 BPM",
+  "lyrics": "[Intro]\n\n\n[Verse]\n새벽 두 시 불 꺼진 거리 깨어 있어\n네 폰에 뜬 알림 하나에 설레\n모른 척해도 다 티가 나는걸 뭐\n나도 몰래 자꾸만 널 찾게 돼\n\n[Pre-Chorus]\n심장 소리가 점점 커져 가는데\n이제 더는 이대로 못 참겠어\n\n[Chorus]\nVelvet signal, velvet signal, 느껴지지 너도\nDon't be shy, 나에게 신호를 줘\nVelvet signal, velvet signal, 느껴지지 너도\nTonight, tonight, 우리 둘만\n",
+  "cot": "melody",
+  "seed": 2026,
+  "abc": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=124\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Am\n% intro\nV: Vocal\n\"C\"z32|\"Am7\"z16\"Am\"z16|\"C\"z32|\"Am7\"z16\"Am\"z16|\nV: Ins\ne4e2d2c4e4d4c4A8|c4c2A2G4A4c8e8|e4e2d2c4e4d4c4A8|c4c2A2G4A4c8e8|\nV: Vocal\n\"Am7\"z32|\"F\"z32|\"C\"z32|\"Em7\"z32|\nV: Ins\ne4e2d2c4e4d4c4A8|c4c2A2G4A4c8e8|z32|z32|\n% verse\nV: Vocal\n\"Am7\"z4E2E2G4A4G4E4D8|\"F\"z4C4E4F4E8C4D4|\"C\"z4E2E2G4E4D4C8z4|\"Em7\"z4D4D4E4G8z4E4|\nV: Ins\nz32|z32|z32|z32|\nV: Vocal\n\"Am7\"z4A2A2G4E4G4A4G8|\"F\"z4A4A4G4F8E8|\"C\"z4G4G4A4B4A4G8|\"Em7\"z4G4A4B4B12A4|\nV: Ins\nz32|z32|z32|z32|\n% pre-chorus\nV: Vocal\n\"Dm7\"A4A4A4B4c8B8|\"F\"c4c4c4d4e8d8|\"Dm7\"e4e4d4d4c4c4d8|\"Esus4\"e4e4B8e8z8|\nV: Ins\nz32|z32|z32|z32|\n% chorus\nV: Vocal\n\"F\"c4c4A4c4e6d2c8|\"G\"B4B4G4B4d6c2B8|\"Am7\"A4A4c4e4\"Asus4\"d12c4|\"Em7\"B8A4G4\"Esus4\"A12z4|\nV: Ins\nz32|z32|z32|z32|\nV: Vocal\n\"F\"c4c4A4c4e6d2c8|\"G\"B4B4G4B4d6c2B8|\"Am7\"c4e4e8\"Dm7\"d8c8|\"Esus4\"B16A4B4z8|\nV: Ins\nz32|z32|z32|z32|\n",
+  "cfg_scale": null,
+  "id": "velvet-voice-a_now"
+}

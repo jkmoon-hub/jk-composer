@@ -1,0 +1,339 @@
+{
+ "version": 1,
+ "note": "줄 순서는 가사 파일의 줄 순서(쉬는 2마디 제외)와 같다. lead=주인공, with=겹침",
+ "members": [
+  {
+   "id": "M",
+   "name": "메인",
+   "stem": "main_c",
+   "color": "#ff7aa8"
+  },
+  {
+   "id": "S1",
+   "name": "서브",
+   "stem": "sub_a",
+   "color": "#6cc8ff"
+  },
+  {
+   "id": "S2",
+   "name": "포인트",
+   "stem": "pt_f",
+   "color": "#ffd166"
+  },
+  {
+   "id": "W",
+   "name": "속삭임",
+   "stem": "whisper_e",
+   "color": "#b69cff"
+  }
+ ],
+ "sections": [
+  {
+   "tag": "Intro",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Verse",
+   "lines": [
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    }
+   ]
+  },
+  {
+   "tag": "Chorus",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Verse",
+   "lines": [
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    }
+   ]
+  },
+  {
+   "tag": "Chorus",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Verse",
+   "lines": [
+    {
+     "lead": "W",
+     "with": []
+    },
+    {
+     "lead": "W",
+     "with": []
+    },
+    {
+     "lead": "W",
+     "with": []
+    },
+    {
+     "lead": "W",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "W"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Chorus",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Outro",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "S2",
+      "W"
+     ]
+    }
+   ]
+  }
+ ]
+}

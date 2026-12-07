@@ -1,0 +1,9 @@
+{
+  "style": "Instrumental, no vocals, pop ballad, warm and nostalgic autumn mood, electric piano lead melody, acoustic piano, acoustic guitar arpeggio, music box, strings, cello, violin, soft drums, fingerstyle bass, gentle",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Verse]\n\n[Pre-Chorus]\n\n[Chorus]\n\n[Chorus]\n\n[Outro]\n",
+  "cot": "full",
+  "seed": 2026,
+  "abc": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=84\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"F\"z32|\nV: Ins\ne8g4e4d16|a8g4e4c16|\n% verse\nV: Vocal\n\"C\"z32|\"Em7\"z32|\"F\"z32|\"G\"z32|\nV: Ins\nz4G8E4G12A4|B12A4G16|z4A8G4F8A8|B12d4e8d8|\n% verse\nV: Vocal\n\"C\"z32|\"Am7\"z32|\"Dm7\"z32|\"G7\"z32|\nV: Ins\ne8d4c4e16|z4c8B4A8c8|A12c4d12c4|d12z4B8G8|\n% pre-chorus\nV: Vocal\n\"Am7\"z32|\"E7\"z32|\"Dm7\"z32|\"G7\"z32|\nV: Ins\nc8e8e12d4|B8d8d12B4|A8c8d12e4|d12e4d12z4|\n% chorus\nV: Vocal\n\"F\"z32|\"G\"z32|\"Em7\"z32|\"Am7\"z32|\nV: Ins\nc12c4e8d8|B12d4g12e4|e12d4B8d8|c12B4A16|\nV: Vocal\n\"Dm7\"z32|\"G7\"z32|\"C\"z32|\"F\"z16\"G7\"z16|\nV: Ins\nA12c4d12f4|f12e4d8B8|e12g4e16|c12A4d16|\n% chorus\nV: Vocal\n\"F\"z32|\"G\"z32|\"Em7\"z32|\"Am7\"z32|\nV: Ins\nc12c4e8g8|B12d4g12e4|g12e4d8B8|e12d4c16|\nV: Vocal\n\"Dm7\"z32|\"G7\"z32|\"C\"z32|\"F\"z16\"Fm\"z16|\nV: Ins\nd12f4a12f4|f12e4d8B8|g12e4c16|A12c4_A16|\n% outro\nV: Vocal\n\"C\"z32|\"C\"z32|\nV: Ins\ne16d16|c31z|\n",
+  "cfg_scale": null,
+  "id": "song"
+}

@@ -1,0 +1,9 @@
+{
+ "title": "Cloud GPU Rap (쇼츠 홍보곡)",
+ "bpm": 92,
+ "timeSig": [4, 4],
+ "key": "A minor",
+ "brief": "RunPod 홍보 쇼츠용 한국어 랩 곡. 훅은 짧고 반복되게. 92BPM 힙합, 36마디(약 1:34): 인트로2 / 벌스8 / 후렴8 / 벌스8 / 후렴8 / 아웃트로2. 실존 가수 이름은 스타일 문장에 쓰지 않는다.",
+ "sections": [["intro", 2], ["verse", 8], ["chorus", 8], ["verse", 8], ["chorus", 8], ["outro", 2]],
+ "tracks": []
+}

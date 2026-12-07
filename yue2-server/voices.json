@@ -1,0 +1,60 @@
+{
+ "_설명": "우리가 학습한 목소리 LoRA. 요청 파일에 \"voice\": \"이름\" (또는 {\"name\":..., \"ar\":0.6, \"nar\":1}) 을 쓰면 보조 디코더(companion v9) + 음색(nar) + 작곡(ar) LoRA 가 붙는다. 스타일 문장 앞에 trigger 를 넣을 것. 파일은 서버 /workspace/adapters/voices/ 에 올린다(원본: JK-COMPOSER/yue2-out/voice-lora/keep/).",
+ "voices": [
+  {
+   "name": "jkvoice-male-power",
+   "ko": "남자 파워풀",
+   "trigger": "jkvoice",
+   "step": 20,
+   "ar": "jkvoice-male-power_ar_step20.safetensors",
+   "nar": "jkvoice-male-power_nar_step20.safetensors",
+   "ar_scale": 0.6,
+   "nar_scale": 1.0,
+   "note": "2026-11-14 첫 학습(사용자 커버 11곡, 스타일 문장에 성별 없음) 20걸음. 미리듣기는 남자 목소리로 들림(사용자 평)."
+  },
+  {
+   "name": "jkvoice-female-emotional",
+   "ko": "여자 감성",
+   "trigger": "jkvoice",
+   "step": 40,
+   "ar": "jkvoice-female-emotional_ar_step40.safetensors",
+   "nar": "jkvoice-female-emotional_nar_step40.safetensors",
+   "ar_scale": 0.6,
+   "nar_scale": 1.0,
+   "note": "첫 학습 40걸음. 미리듣기는 여자 목소리였지만, 그 곡만 악보를 다른 시드(432161)로 다시 짠 것이라 시드에 따라 남자로 나올 수 있음. 여자 목소리를 확실히 원하면 스타일에 female vocal 을 넣거나 여자 버전 학습본을 쓸 것."
+  },
+  {
+   "name": "jkvoice-male-husky",
+   "ko": "남자 허스키",
+   "trigger": "jkvoice",
+   "step": 60,
+   "ar": "jkvoice-male-husky_ar_step60.safetensors",
+   "nar": "jkvoice-male-husky_nar_step60.safetensors",
+   "ar_scale": 0.6,
+   "nar_scale": 1.0,
+   "note": "첫 학습 60걸음. 미리듣기는 허스키한 남자 목소리(사용자 평)."
+  },
+  {
+   "name": "jkvoicef-female-sorrow",
+   "ko": "여자 애절",
+   "trigger": "jkvoicef",
+   "step": 20,
+   "ar": "jkvoicef-female-sorrow_ar_step20.safetensors",
+   "nar": "jkvoicef-female-sorrow_nar_step20.safetensors",
+   "ar_scale": 0.6,
+   "nar_scale": 1.0,
+   "note": "2026-11-15 여자 버전 학습(스타일 문장 female solo vocal, 트리거 jkvoicef) 20걸음. 사용자 평: 애절한 여자 목소리. 미리듣기 시드 424242. 스타일에 'jkvoicef, ... female ...' 권장."
+  },
+  {
+   "name": "jkvoicef-female-emotional",
+   "ko": "여자 감성",
+   "trigger": "jkvoicef",
+   "step": 80,
+   "ar": "jkvoicef-female-emotional_ar_step80.safetensors",
+   "nar": "jkvoicef-female-emotional_nar_step80.safetensors",
+   "ar_scale": 0.6,
+   "nar_scale": 1.0,
+   "note": "여자 버전 학습 80걸음. 사용자 평: 감성 여자 목소리. 이 미리듣기는 악보를 다른 시드(432161)로 다시 짠 곡이었음. 사용자: 노래(곡) 때문에 판단이 좀 어려웠음."
+  }
+ ]
+}

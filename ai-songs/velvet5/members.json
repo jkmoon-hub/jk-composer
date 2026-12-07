@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "note": "줄 순서는 가사 파일의 줄 순서(쉬는 2마디 제외)와 같다. lead=주인공, with=겹침",
+ "members": [
+  {
+   "id": "M",
+   "name": "메인",
+   "stem": "sub1_c",
+   "color": "#ff7aa8"
+  },
+  {
+   "id": "S1",
+   "name": "서브1",
+   "stem": "main_e",
+   "color": "#6cc8ff"
+  },
+  {
+   "id": "S2",
+   "name": "서브2",
+   "stem": "sub2_d",
+   "color": "#ffd166"
+  },
+  {
+   "id": "B",
+   "name": "저음",
+   "stem": "low_b",
+   "color": "#b69cff"
+  },
+  {
+   "id": "R",
+   "name": "랩",
+   "stem": "rap_f",
+   "color": "#5eead4"
+  }
+ ],
+ "sections": [
+  {
+   "tag": "Intro",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Verse",
+   "lines": [
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "B",
+     "with": []
+    },
+    {
+     "lead": "B",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    }
+   ]
+  },
+  {
+   "tag": "Chorus",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Bridge",
+   "lines": [
+    {
+     "lead": "R",
+     "with": []
+    },
+    {
+     "lead": "R",
+     "with": []
+    },
+    {
+     "lead": "R",
+     "with": []
+    },
+    {
+     "lead": "R",
+     "with": []
+    }
+   ]
+  },
+  {
+   "tag": "Verse",
+   "lines": [
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "S2",
+     "with": []
+    },
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "S1",
+     "with": []
+    },
+    {
+     "lead": "B",
+     "with": []
+    },
+    {
+     "lead": "B",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": []
+    }
+   ]
+  },
+  {
+   "tag": "Chorus",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Bridge",
+   "lines": [
+    {
+     "lead": "R",
+     "with": []
+    },
+    {
+     "lead": "R",
+     "with": []
+    },
+    {
+     "lead": "R",
+     "with": []
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Chorus",
+   "lines": [
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    },
+    {
+     "lead": "M",
+     "with": [
+      "S1",
+      "B"
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "Outro",
+   "lines": []
+  }
+ ]
+}

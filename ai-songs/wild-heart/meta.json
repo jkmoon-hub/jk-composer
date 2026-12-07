@@ -1,0 +1,12 @@
+{
+  "id": "wild-heart",
+  "title": "Wild Heart",
+  "subtitle": "AI 작곡 · English",
+  "audio": "yue2-out/free/en_v2/audio.flac",
+  "audioBytes": 41474199,
+  "audioSeconds": 221.6,
+  "bpm": 70,
+  "key": "A",
+  "lines": 52,
+  "alignTop1": 0.869
+}

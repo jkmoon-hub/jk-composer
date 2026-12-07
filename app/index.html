@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JK 작곡실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎼</text></svg>">
+<link rel="stylesheet" href="style.css">
+<!-- 춤추는 아바타용 3D 라이브러리(three.js, three-vrm) 주소 — 아바타를 쓸 때만 불러온다 -->
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">🎼</span><input id="song-title" value="새 곡" spellcheck="false" title="곡 제목"></div>
+
+  <div class="grp">
+    <button id="btn-new" title="빈 곡으로 시작">＋ 새 곡</button>
+    <button id="btn-open" title="MIDI 파일(.mid) 또는 Claude가 만든 곡(.json) 불러오기 — 창에 끌어다 놓아도 돼요">📂 열기</button>
+    <div class="menu">
+      <button id="btn-save">💾 저장 ▾</button>
+      <div class="menu-pop" id="save-menu" hidden>
+        <button data-act="mid">MIDI 파일 (.mid)<small>다른 작곡 프로그램에서 열 수 있어요</small></button>
+        <button data-act="wav">오디오 파일 (.wav)<small>그냥 들을 수 있는 소리 파일</small></button>
+        <button data-act="video">연주 영상 (.mp4)<small>화면+소리 영상 — 유튜브에 올릴 수 있어요</small></button>
+        <button data-act="json">Claude용 곡 파일 (.json)<small>Claude가 읽고 고칠 수 있어요</small></button>
+        <button data-act="folder">곡 폴더에 저장 (Claude 연동)<small>.mid + .json을 songs 폴더에 저장</small></button>
+      </div>
+    </div>
+    <input type="file" id="file-input" accept=".mid,.midi,.json,.txt" hidden>
+  </div>
+
+  <div class="grp transport">
+    <button id="btn-home" title="처음으로 (Home)">⏮</button>
+    <button id="btn-play" class="primary" title="재생 / 일시정지 (스페이스바)">▶</button>
+    <button id="btn-stop" title="정지">⏹</button>
+    <button id="btn-loop" class="toggle" title="반복 재생">🔁</button>
+    <span id="time" class="lcd" title="현재 위치 (마디 : 박)">1 : 1</span>
+    <label class="bpm" title="빠르기 — 숫자가 클수록 빨라요">♩ = <input id="bpm" type="number" min="20" max="300" value="100"></label>
+    <span id="meta-key" class="chip" title="곡의 조(키)">C major</span>
+    <span id="meta-sig" class="chip" title="박자">4/4</span>
+  </div>
+
+  <div class="grp right">
+    <button id="btn-sf" title="실제 악기 녹음(.sf2 사운드폰트)으로 더 좋은 소리 내기">🎼 사운드</button>
+    <button id="btn-ai" title="AI(YuE2)가 만든 곡 받기·비교해 듣기·영상 패키지 만들기">🤖 AI 곡</button>
+    <button id="btn-lyrics" title="가수 멜로디 줄마다 음절 수를 맞춰 가며 가사를 쓰고 검사해요">✍️ 가사</button>
+    <button id="btn-hum" class="accent3" title="마이크에 흥얼거리면 멜로디로 바꾸고 반주를 붙여줘요">🎤 허밍으로 곡 만들기</button>
+    <button id="btn-concept" class="accent" title="곡 전체의 악기를 한 번에 바꿔요">🎨 컨셉 바꾸기</button>
+    <button id="btn-claude" class="accent2" title="Claude와 함께 작곡하기">🤖 Claude</button>
+    <button id="btn-undo" title="되돌리기 (Ctrl+Z)">↶</button>
+    <button id="btn-redo" title="다시 하기 (Ctrl+Shift+Z)">↷</button>
+    <button id="btn-help" title="도움말">?</button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="arr">
+    <div class="arr-top">
+      <div class="arr-title">트랙 <span class="hint">— 줄을 누르면 아래에서 편집해요</span></div>
+      <canvas id="arr-ruler"></canvas>
+    </div>
+    <div id="arr-rows"></div>
+    <div class="arr-add">
+      <button id="btn-add-track">＋ 트랙 추가</button>
+      <select id="add-role" title="추가할 트랙의 역할"></select>
+    </div>
+  </section>
+  <div id="split" title="끌어서 높이 조절"></div>
+  <section id="editor">
+    <div id="ed-tools">
+      <div class="seg" id="mode-seg">
+        <button data-mode="draw" class="on" title="클릭하면 음표가 생겨요">✏️ 그리기</button>
+        <button data-mode="select" title="끌어서 여러 음표를 선택해요">👆 선택</button>
+      </div>
+      <label title="음표가 달라붙는 격자 크기">격자
+        <select id="snap">
+          <option value="1">1박</option><option value="0.5">1/2박</option><option value="0.25" selected>1/4박(16분)</option><option value="0.125">1/8박(32분)</option><option value="0.3333333">3연음</option>
+        </select>
+      </label>
+      <div class="seg">
+        <button id="zoom-out" title="축소">－</button><button id="zoom-in" title="확대">＋</button>
+      </div>
+      <span class="sep"></span>
+      <div class="seg" title="선택한 음표 옮기기 (방향키)">
+        <button id="n-up" title="반음 위 (↑)">♯↑</button><button id="n-down" title="반음 아래 (↓)">♭↓</button>
+        <button id="n-oct-up" title="한 옥타브 위 (Shift+↑)">8va↑</button><button id="n-oct-dn" title="한 옥타브 아래 (Shift+↓)">8va↓</button>
+      </div>
+      <label title="선택한 음표의 세기">세기 <input id="n-vel" type="range" min="1" max="127" value="90"></label>
+      <button id="n-del" title="삭제 (Delete)">🗑</button>
+      <span class="sep"></span>
+      <button id="op-quant" title="선택한 음표(없으면 전체)를 격자에 딱 맞춰요">📏 박자 맞추기</button>
+      <button id="op-scale" title="선택한 음표(없으면 전체)를 곡의 조에 맞는 음으로 옮겨요">🎼 키에 맞추기</button>
+      <button id="op-human" title="아주 약간씩 흐트러뜨려 사람이 친 것처럼">🤲 사람처럼</button>
+      <span class="sep"></span>
+      <label class="chk"><input type="checkbox" id="chk-scale" checked> 스케일 표시</label>
+      <label class="chk"><input type="checkbox" id="chk-follow" checked> 따라가기</label>
+      <label title="리버브·딜레이 양 (컨셉마다 기본값이 달라요)">전체 공간감 <input id="space" type="range" min="0" max="2" step="0.05" value="1"></label>
+      <label title="마스터 EQ — 전체 저음을 두툼하게 (dB). 0이면 변화 없음">저음 <input id="eq-low" type="range" min="-6" max="12" step="0.5" value="0"><output id="eq-low-v">0</output></label>
+      <label title="마스터 EQ — 전체 고음을 반짝이게 (dB). 0이면 변화 없음">고음 <input id="eq-high" type="range" min="-6" max="12" step="0.5" value="0"><output id="eq-high-v">0</output></label>
+      <label title="음압(마스터 리미터) — 전체 소리를 크고 단단하게 키우되 찌그러지지 않게 눌러요. 0이면 변화 없음"><span>음압</span> <input id="loud" type="range" min="0" max="1" step="0.05" value="0"><output id="loud-v">0</output></label>
+    </div>
+    <div id="roll-wrap">
+      <div id="roll-scroll"><canvas id="roll"></canvas><div id="roll-sizer"></div></div>
+    </div>
+    <div id="ed-hint">빈 곳을 클릭 → 음표 만들기 · 음표를 끌어서 이동 · 오른쪽 끝을 끌면 길이 변경 · 오른쪽 클릭 또는 Delete → 삭제 · 왼쪽 건반을 누르면 소리가 나요</div>
+  </section>
+</main>
+
+<!-- 컨셉 갤러리 -->
+<div class="modal" id="modal-concept" hidden>
+  <div class="modal-box wide">
+    <div class="modal-head"><h2>🎨 컨셉 바꾸기</h2><button class="x" data-close>✕</button></div>
+    <p class="lead">카드를 누르면 <b>모든 트랙의 악기·음량·공간감</b>이 역할(멜로디/코드/베이스/드럼…)에 맞게 한 번에 바뀌어요. 재생 중에도 바로 들려요. 마음에 안 들면 <kbd>Ctrl+Z</kbd>!</p>
+    <label class="chk"><input type="checkbox" id="concept-tempo"> 템포도 컨셉에 맞게 같이 바꾸기</label>
+    <div id="concept-grid" class="grid"></div>
+  </div>
+</div>
+
+
+
+<!-- 사운드폰트 -->
+<div class="modal" id="modal-sf" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h2>🎼 사운드 — 더 좋은 악기 소리</h2><button class="x" data-close>✕</button></div>
+    <p class="lead"><b>사운드폰트(.sf2)</b>는 실제 악기를 녹음한 소리 모음이에요. 불러오면 피아노·기타·현악·드럼이 훨씬 진짜 같은 소리로 연주돼요. 컨셉을 바꾸면 사운드폰트 안의 해당 악기로 같이 바뀌어요. 사운드폰트에 없는 악기만 내장 신스로 대신해요.</p>
+    <div id="sf-status" class="note"></div>
+    <div class="row">
+      <div class="seg"><button id="sf-off" class="on">내장 신스</button><button id="sf-on">사운드폰트</button></div>
+      <button id="sf-test" title="지금 선택한 트랙의 악기로 짧게 연주해 봐요">🔊 소리 확인</button>
+      <button id="sf-unload" class="mini" hidden>내리기</button>
+    </div>
+    <label class="chk" style="margin:4px 0" title="멜로디 악기를 같은 음 두 겹(±6센트 어긋남)으로 쌓고 좌우로 살짝 벌려 풍성하게 해요. 드럼에는 적용되지 않아요."><input type="checkbox" id="sf-thick" checked> 두껍게 — 같은 음을 ±6센트 어긋난 두 겹으로 쌓고 좌우로 살짝 벌리기</label>
+    <label class="chk" style="margin:4px 0" title="808·하우스·8비트·K-팝·트랩 킷은 사운드폰트 샘플 대신 내장 합성으로 연주해요. 샘플 808/909보다 킥이 묵직하고 레이어(킥+서브, 스네어+클랩)가 살아 있어요."><input type="checkbox" id="sf-synthdrums" checked> 전자 드럼(808·하우스·K-팝·트랩)과 808 베이스는 내장 합성으로 — 사운드폰트를 켜도 그대로</label>
+    <label class="chk" style="margin:4px 0" title="내장 신스가 소리를 만드는 방식을 바꿔요. 켜면 피아노는 줄·해머·울림통의 원리로, 기타·베이스는 줄이 떨리는 원리로, 바이올린·플루트·브라스·합창은 악기 몸통의 공명과 사람 연주의 불규칙한 떨림까지 계산해서, 어쿠스틱 드럼은 막·스네어 줄·금속판의 울림으로 소리를 만들어요. 끄면 예전의 단순한 신스 소리예요."><input type="checkbox" id="real-on" checked> 내장 신스 <b>현실감 모드</b> — 피아노·기타·현악·관악·어쿠스틱 드럼을 실제 악기 원리로 계산 (끄면 예전 소리)</label>
+    <label class="chk" style="margin:4px 0;gap:8px" title="사운드폰트 소리는 내장 신스보다 작게 녹음돼 있어서 키워 줘요. 사운드폰트마다 크기가 달라서 직접 맞출 수 있어요. 너무 크면 소리가 찌그러질 수 있어요."><span>사운드폰트 음량 <b id="sf-gain-v">+8</b>dB</span> <input type="range" id="sf-gain" min="0" max="18" step="1" value="8" style="flex:1;max-width:220px"></label>
+    <div id="sf-progress" class="progress" hidden></div>
+    <label class="filebtn" style="display:inline-block;margin:6px 0">📂 .sf2 파일 선택<input type="file" id="sf-file" accept=".sf2" hidden></label>
+    <div id="sf-list" class="songlist"></div>
+    <div id="sf-map" class="songlist maplist"></div>
+    <details open>
+      <summary><b>어디서 구하나요?</b> (무료)</summary>
+      <ul class="srclist">
+        <li><b>MuseScore General</b> — 가장 무난한 풀세트. MIT 라이선스. .sf2는 약 200MB(.sf3는 작지만 아직 미지원). <a href="https://musescore.org/en/handbook/soundfonts" target="_blank" rel="noopener noreferrer">MuseScore 사운드폰트 안내 페이지</a>의 다운로드 목록에서 받으세요.</li>
+        <li><b>GeneralUser GS</b> — 약 30MB로 가볍고 소리가 깔끔해요. 작곡자가 "개인·상업 음악 제작에 제한 없이" 쓰라고 밝혔어요. <a href="https://schristiancollins.com/generaluser.php" target="_blank" rel="noopener noreferrer">제작자 사이트</a>에서 받아요(다른 곳에 직접 링크 걸지 말라고 요청해서 사이트로 안내해요).</li>
+        <li><b>Polyphone 사운드폰트 라이브러리</b> — 피아노·기타·오케스트라 등 악기별 무료 사운드폰트가 많아요. <a href="https://www.polyphone.io/en/soundfonts" target="_blank" rel="noopener noreferrer">polyphone.io</a>. 파일마다 라이선스가 달라서 꼭 확인해야 해요.</li>
+        <li>그 밖에 Salamander Grand Piano, VSCO 2 Community Edition 같은 샘플 라이브러리도 많이 쓰여요. 프로젝트 페이지에서 .sf2 제공 여부와 라이선스를 확인하세요.</li>
+      </ul>
+      <p class="small"><b>상업적으로 쓰려면:</b> 무료라고 모두 상업 이용이 되는 건 아니에요. 다운로드 페이지나 파일 안의 라이선스에서 ① 상업 이용 허용 ② 출처 표기 필요 여부 ③ 재배포 금지 여부를 확인하고, 라이선스 파일은 보관해 두세요. 이 안내는 법률 자문이 아니에요. 발매·납품 전에는 꼭 직접 확인해 주세요.</p>
+      <p class="small">파일은 위 "파일 선택"으로 불러오거나, 앱 폴더의 <code>soundfonts</code> 폴더에 넣어 두면 목록에 나타나요. 한 번 불러오면 이 브라우저에 저장돼서 다음에 다시 고르지 않아도 돼요. 큰 파일은 처음 읽을 때 몇 초 걸려요.</p>
+    </details>
+  </div>
+</div>
+
+<!-- 연주 영상 -->
+<div class="modal" id="modal-video" hidden>
+  <div class="modal-box wide">
+    <div class="modal-head"><h2>🎬 연주 영상 만들기</h2><button class="x" data-close>✕</button></div>
+    <p class="lead">지금 곡을 <b>연주 화면 + 소리</b>가 합쳐진 영상으로 저장해요. 실시간으로 녹화하는 게 아니라 한 프레임씩 직접 그려서 만들기 때문에, 만드는 동안 창을 가려도 되고 화질도 항상 깨끗해요.</p>
+    <div class="vid-grid">
+      <div>
+        <canvas id="vid-preview" width="960" height="540"></canvas>
+        <label class="vid-seek">미리 볼 장면 <input id="vid-seek" type="range" min="0" max="1000" value="250"></label>
+      </div>
+      <div class="vid-opts">
+        <label id="vid-src-row" hidden>영상 소스 <select id="vid-src"><option value="">지금 작곡 중인 곡</option></select></label>
+        <label class="chk" id="vid-extras-row" hidden title="음원 하나뿐이라 악기별 연주 데이터가 없어서, 코드는 악보 기호로, 드럼·베이스는 음원 소리에서 추정해 보여 줘요"><input type="checkbox" id="vid-extras" checked> 🥁 코드·베이스·드럼도 보여 주기 (추정)</label>
+        <div>화면 스타일</div>
+        <div class="seg" id="vid-style"></div>
+        <small id="vid-style-desc" class="dim"></small>
+        <label>크기
+          <select id="vid-size"><option value="1080" selected>1080p (가로 1920×1080 · 쇼츠 1080×1920) — 유튜브 추천</option><option value="720">720p (가로 1280×720 · 쇼츠 720×1280) — 빠르고 가벼워요</option></select>
+        </label>
+        <div id="vid-range-row" class="row" hidden title="AI 곡: 곡의 이 구간만 잘라서 영상으로 만들어요. 쇼츠(60초 안팎)용. 비워 두면 전체예요.">
+          <span>✂️ 자르기(AI 곡)</span>
+          <label>시작 <input id="vid-from" type="number" min="0" step="0.5" style="width:84px"> 초</label>
+          <label>끝 <input id="vid-to" type="number" min="1" step="0.5" style="width:84px"> 초</label>
+          <small class="dim">비워 두면 곡 전체 · 앞뒤는 자동으로 페이드</small>
+        </div>
+        <div class="av-opt">
+          <label class="chk" title="완성된 영상 위에 춤추는 아바타(VRM)를 넣어요. 곡의 박자에 맞춰 춰요."><input type="checkbox" id="av-on"> 💃 춤추는 아바타 넣기</label>
+          <div id="av-box" hidden>
+            <div class="av-row"><span>아바타</span>
+              <select id="av-file"></select>
+              <button type="button" class="mini" id="av-pick" title="내 컴퓨터의 .vrm 파일 선택 (VRoid Studio 등에서 만든 아바타)">📂</button>
+              <input type="file" id="av-upload" accept=".vrm,.glb" hidden>
+            </div>
+            <label>춤 <select id="av-style"></select></label>
+            <label>위치 <select id="av-pos"></select></label>
+            <label>크기 <input type="range" id="av-scale" min="25" max="90" step="5" value="50"> <b id="av-scale-v">50%</b></label>
+            <small id="av-msg" class="dim"></small>
+          </div>
+        </div>
+        <div id="vid-info" class="note"></div>
+      </div>
+    </div>
+    <div class="row"><button id="vid-go" class="accent big">🎬 영상 만들기</button><button id="vid-cancel" hidden>그만두기</button></div>
+    <div id="vid-progress" class="progress" hidden><div class="vbar"><i id="vid-bar"></i></div><span id="vid-msg"></span></div>
+    <div id="vid-done" hidden>
+      <div class="note">✅ 영상을 저장했어요 (다운로드 폴더): <b id="vid-result"></b></div>
+      <div class="row"><button id="vid-again">💾 다시 저장</button><a class="filebtn" href="https://studio.youtube.com" target="_blank" rel="noopener noreferrer">▶ YouTube Studio 열기</a></div>
+      <p class="small">YouTube Studio에서 <b>만들기 → 동영상 업로드</b>를 누르고 저장된 파일을 끌어다 놓으면 돼요. 아래 제목·설명은 복사해서 붙여넣으세요. 직접 만든 곡이 아니라 다른 사람의 곡을 연주한 영상이면 저작권 문제가 생길 수 있어요.</p>
+      <label class="vid-yt">제목 <input id="vid-yt-title" readonly><button id="vid-copy-title" class="mini">복사</button></label>
+      <label class="vid-yt">설명 <textarea id="vid-yt-desc" rows="5" readonly></textarea><button id="vid-copy-desc" class="mini">복사</button></label>
+    </div>
+  </div>
+</div>
+
+<!-- AI 곡 (YuE2) 작업 -->
+<div class="modal" id="modal-ai" hidden>
+  <div class="modal-box wide">
+    <div class="modal-head"><h2>🤖 AI 곡 작업 (YuE2)</h2><button class="x" data-close>✕</button></div>
+    <p class="lead">AI(YuE2)가 만든 곡을 <b>받아서 · 비교해서 듣고 · 영상 패키지로 만드는</b> 곳이에요. AI 서버(RunPod)를 켜고 끄는 일은 비용이 드니 Claude Code 에 맡기고, 여기서는 그 앞뒤를 해요.</p>
+    <div class="seg ai-tabs" role="tablist">
+      <button class="on" data-aitab="listen">① 결과 듣기·고르기</button>
+      <button data-aitab="req">② 새 곡 요청 만들기</button>
+      <button data-aitab="pack">③ 영상 패키지 만들기</button>
+    </div>
+
+    <section id="ai-listen">
+      <div class="row">
+        <label class="filebtn" title="서버에서 받은 yue2_out_….zip 을 고르세요 (큰 파일도 괜찮아요)">📥 결과 zip 가져오기<input id="ai-zip" type="file" accept=".zip" hidden></label>
+        <label>묶음 <select id="ai-set"></select></label>
+        <label class="ai-chk"><input id="ai-keep" type="checkbox" checked> 곡을 바꿔도 같은 위치에서 이어 듣기</label>
+        <span id="ai-msg" class="dim"></span>
+      </div>
+      <div class="ai-player"><span id="ai-now" class="dim">아래 ▶ 를 눌러 들어 보세요</span><audio id="ai-audio" controls preload="metadata"></audio></div>
+      <div id="ai-list"></div>
+      <small class="dim">별표·메모는 자동 저장돼요(yue2-out/묶음/notes.json). 마음에 드는 조건의 <b>📦</b> 를 누르면 ③으로 넘어가요. 길이가 가장 긴 조건에 <b>전체 구성</b> 표시가 붙어요(짧게 끝난 곡은 구간이 빠진 것).</small>
+    </section>
+
+    <section id="ai-req" hidden>
+      <p class="dim">곡의 구간표만 주면 AI 가 멜로디·목소리를 직접 써요(여러 시드·목소리로). 들어 보고 고른 뒤 가사를 맞추는 순서가 결과가 가장 좋았어요.</p>
+      <div class="row">
+        <label>이름(영어) <input id="rq-id" type="text" value="mysong" maxlength="30" size="14"></label>
+        <label>제목 <input id="rq-title" type="text" value="My Song" size="18"></label>
+        <label>빠르기 <input id="rq-bpm" type="number" min="60" max="200" value="124" style="width:70px"></label>
+        <label>키(선택) <input id="rq-key" type="text" value="A minor" size="10"></label>
+      </div>
+      <div class="row ai-top">
+        <label>구간표 (한 줄에 <code>이름 마디수</code>)<textarea id="rq-sections" rows="9" spellcheck="false"></textarea></label>
+        <div class="ai-col">
+          <label>반주·장르 문장 (영어) <textarea id="rq-base" rows="3" spellcheck="false" placeholder="비우면 기본(하우스 팝) — 실존 가수 이름은 쓰지 마세요"></textarea></label>
+          <label>기본 목소리 문장 <input id="rq-voice" type="text" placeholder="비우면 기본: female vocal, bright energetic girl group voice, Korean lyrics"></label>
+          <label>목소리 e 문장 <input id="rq-voice-e" type="text" placeholder="비우면 기본(달콤하고 높은 아이돌 음색)"></label>
+          <label>목소리 f 스타일(앞부분) <input id="rq-voice-f" type="text" placeholder="비우면 기본(리듬 있는 랩풍)"></label>
+          <label>시드(쉼표로, 1~6개) <input id="rq-seeds" type="text" value="2031,2032,2033,2034"></label>
+        </div>
+      </div>
+      <div class="row"><button id="rq-fill" class="mini">예시 채우기 (Cotton Sky)</button><button id="rq-go" class="accent">요청 만들기</button><span id="rq-msg" class="dim"></span></div>
+      <div id="rq-out" hidden></div>
+    </section>
+
+    <section id="ai-pack" hidden>
+      <p class="dim">고른 조건의 음원 + 악보 + 가사 → 영상 패키지(시간 맞춤·드럼/베이스 추정 포함, 보통 10~40초). 끝나면 영상 창의 <b>영상 소스 → 🎤 AI 곡</b> 에서 고를 수 있어요.</p>
+      <div class="row">
+        <label>묶음 <select id="pk-set"></select></label>
+        <label>조건 <select id="pk-cond"></select></label>
+        <label>이름(영어) <input id="pk-id" type="text" maxlength="40" size="16" placeholder="my-song"></label>
+        <label>제목 <input id="pk-title" type="text" size="18"></label>
+        <label>부제 <input id="pk-sub" type="text" size="22" placeholder="AI 작곡 · 한영 혼합"></label>
+      </div>
+      <div class="row">
+        <label>가사 파일 <select id="pk-lyr"><option value="">(직접 붙여넣기)</option></select></label>
+        <small class="dim">화면에 보이는 가사는 <b>표준 표기</b>로 (소리 낼 때 쓴 발음 표기와 줄·음절 수는 같게).</small>
+      </div>
+      <textarea id="pk-text" rows="10" spellcheck="false" placeholder="[Intro]&#10;…&#10;&#10;[Verse]&#10;첫째 줄&#10;…"></textarea>
+      <div class="row"><button id="pk-go" class="accent">패키지 만들기</button><button id="pk-edit" class="mini" title="만든 뒤 줄별 음절 수를 확인·수정 (대상에서 만든 AI 곡을 고르세요)">✍️ 가사 창 열기</button><span id="pk-msg" class="dim"></span></div>
+      <pre id="pk-log" hidden></pre>
+    </section>
+  </div>
+</div>
+
+<!-- 가사 편집·검사 -->
+<div class="modal" id="modal-lyrics" hidden>
+  <div class="modal-box wide">
+    <div class="modal-head"><h2>✍️ 가사 편집·검사</h2><button class="x" data-close>✕</button></div>
+    <p class="lead">노래 멜로디를 <b>두 마디 = 한 줄</b>로 나눠서, 줄마다 <b>필요한 음절 수</b>와 쓴 가사의 음절 수를 바로 비교해요. 음절 수가 맞아야 AI(YuE2)가 멜로디에 가사를 제대로 얹고, 영상에서도 가사 색이 소리와 맞게 차올라요. 입력하면 자동 저장돼요.</p>
+    <div class="row">
+      <label>대상 <select id="ly-src"><option value="song">지금 작곡 중인 곡</option></select></label>
+      <span id="ly-sum" class="ly-sum"></span>
+      <span id="ly-saved" class="dim"></span>
+    </div>
+    <div id="ly-msg" class="ly-msg"></div>
+    <div id="ly-tools">
+      <div class="row">
+        <button id="ly-next" class="mini" hidden>음절 수가 틀린 줄로 ⏭</button>
+        <button id="ly-paste-open" class="mini">📋 가사 한꺼번에 붙여넣기</button>
+        <button id="ly-dl" class="mini" disabled>💾 가사 파일(.txt)</button>
+        <button id="ly-copy" class="mini" disabled>복사</button>
+      </div>
+      <div id="ly-paste-box" hidden>
+        <textarea id="ly-paste" rows="8" placeholder="[Verse]&#10;첫째 줄&#10;둘째 줄&#10;&#10;[Chorus]&#10;…" spellcheck="false"></textarea>
+        <div class="row"><button id="ly-paste-apply" class="accent">이 가사로 채우기</button><small class="dim">[구간 이름] 아래에 줄을 순서대로 적으면 돼요. 쓴 가사는 지금 줄을 덮어써요.</small></div>
+      </div>
+      <details class="ly-brief">
+        <summary>🗒 가사를 다른 사람·다른 채팅에 맡길 때 (의뢰문 만들기)</summary>
+        <div class="row">
+          <label>언어 <select id="ly-lang"><option value="en">영어</option><option value="ko">한국어</option></select></label>
+          <label>주제(선택) <input id="ly-theme" type="text" placeholder="예: 새벽에 길을 떠나는 해방감"></label>
+          <button id="ly-brief" class="mini">의뢰문 복사</button>
+        </div>
+        <small class="dim">구간별 줄 수·음절 수 표와 쓰기 규칙이 들어 있어요. 받은 가사는 위의 붙여넣기로 넣으면 틀린 줄이 바로 보여요.</small>
+      </details>
+    </div>
+    <div id="ly-list"></div>
+  </div>
+</div>
+
+<!-- 허밍 -->
+<div class="modal" id="modal-hum" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h2>🎤 허밍으로 곡 만들기</h2><button class="x" data-close>✕</button></div>
+    <p class="lead">마이크에 멜로디를 <b>"라~"</b> 하고 흥얼거리면 음표로 바꾸고, 어울리는 <b>코드·베이스·드럼</b>을 자동으로 붙여요. 조용한 곳에서 또박또박, <b>이어폰</b>을 끼면 박자 소리가 녹음에 안 섞여요.</p>
+    <div class="row3">
+      <label>분위기(컨셉) <select id="hum-concept"></select></label>
+      <label>빠르기 ♩= <input id="hum-bpm" type="number" min="40" max="220" value="100"></label>
+      <label>박자 보정 <select id="hum-grid"><option value="0.5" selected>느슨하게 (1/2박)</option><option value="0.25">세밀하게 (1/4박)</option><option value="1">아주 단순하게 (1박)</option></select></label>
+    </div>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="hum-metro" checked> 박자 소리(4박 카운트인)</label>
+      <label class="chk"><input type="checkbox" id="hum-snap" checked> 음정을 곡의 조에 맞추기</label>
+      <label class="chk"><input type="checkbox" id="hum-intro"> 2마디 인트로 넣기</label>
+    </div>
+    <div class="hum-meter">
+      <div id="hum-note">–</div>
+      <div class="bar"><i id="hum-level"></i></div>
+      <div id="hum-state">준비됐어요.</div>
+    </div>
+    <div class="row">
+      <button id="hum-rec" class="accent3 big">🎤 녹음 시작</button>
+      <label class="filebtn">🎧 녹음 파일로 하기<input type="file" id="hum-file" accept="audio/*,.m4a,.mp3,.wav" hidden></label>
+    </div>
+    <div id="hum-result" hidden>
+      <canvas id="hum-canvas"></canvas>
+      <div id="hum-summary" class="note"></div>
+      <div class="row">
+        <button id="hum-play">▶ 멜로디만 들어보기</button>
+        <button id="hum-use" class="accent">🎹 반주 붙여서 불러오기</button>
+      </div>
+      <div class="row">
+        <button id="hum-solo">🎵 멜로디만 불러오기</button>
+        <button id="hum-claude" class="accent2">🤖 Claude에게 편곡 맡기기</button>
+      </div>
+      <p class="small">반주가 마음에 안 들면 불러온 뒤 🎨 컨셉 바꾸기로 분위기를 바꾸거나 Claude에게 더 멋지게 편곡을 부탁해 보세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Claude 패널 -->
+<aside id="drawer" hidden>
+  <div class="modal-head"><h2>🤖 Claude와 작곡하기</h2><button class="x" data-close-drawer>✕</button></div>
+  <div class="tabs" id="claude-tabs">
+    <button data-tab="auto" class="on">바로 맡기기</button>
+    <button data-tab="chat">채팅에 복사</button>
+    <button data-tab="code">Claude Code 폴더</button>
+  </div>
+  <div class="tab-body" data-tab="auto">
+    <p class="lead">원하는 곡을 말로 적으면 Claude가 곡을 만들어 이 화면에 불러와요.</p>
+    <div id="auto-status" class="note"></div>
+    <label>어떤 곡을 원하세요?
+      <textarea id="auto-req" rows="3" placeholder="예) 비 오는 날 카페에서 듣기 좋은 잔잔한 곡, 피아노가 중심이고 후렴에서 살짝 커지면 좋겠어요"></textarea>
+    </label>
+    <div class="row">
+      <label>컨셉 <select id="auto-concept"></select></label>
+      <label>길이 <select id="auto-bars"><option value="16">짧게 (16마디)</option><option value="32" selected>보통 (32마디)</option><option value="48">길게 (48마디)</option></select></label>
+    </div>
+    <div class="row">
+      <button id="auto-new" class="accent">✨ 새 곡 만들기</button>
+      <button id="auto-revise">🛠 지금 곡 고치기</button>
+    </div>
+    <div id="auto-progress" class="progress" hidden></div>
+    <p class="small">"지금 곡 고치기"는 위 칸의 내용을 <b>수정 요청</b>으로 보내요. 예) "2절 베이스를 더 움직이게", "후렴 멜로디를 한 옥타브 높게".</p>
+  </div>
+  <div class="tab-body" data-tab="chat" hidden>
+    <p class="lead">API 키 없이도 돼요. 평소 쓰는 Claude 채팅에 붙여넣고, 받은 결과를 아래에 붙여넣으면 곡이 열려요.</p>
+    <ol class="steps">
+      <li>아래에 원하는 곡을 적고 <b>요청문 복사</b></li>
+      <li>Claude 채팅에 붙여넣기 → Claude가 <code>JSON</code>을 돌려줘요</li>
+      <li>그 답변을 통째로 복사해서 아래 칸에 붙여넣고 <b>곡 불러오기</b></li>
+    </ol>
+    <label>원하는 곡 / 수정 요청
+      <textarea id="chat-req" rows="3" placeholder="예) 신나는 8비트 게임 BGM, 마지막에 승리 팡파레"></textarea>
+    </label>
+    <div class="row">
+      <button id="chat-copy-new" class="accent">📋 새 곡 요청문 복사</button>
+      <button id="chat-copy-revise">📋 지금 곡 + 수정 요청 복사</button>
+    </div>
+    <label>Claude의 답변 붙여넣기
+      <textarea id="chat-paste" rows="5" placeholder="여기에 Claude가 준 JSON을 붙여넣으세요 (설명 글이 섞여 있어도 괜찮아요)"></textarea>
+    </label>
+    <button id="chat-load" class="accent">🎵 곡 불러오기</button>
+  </div>
+  <div class="tab-body" data-tab="code" hidden>
+    <p class="lead">터미널의 <b>Claude Code</b>를 이 폴더에서 실행하면, Claude가 곡 파일을 직접 만들고 읽어요. 파일이 생기면 이 화면에 알림이 떠요.</p>
+    <div class="note">곡 폴더: <code id="songs-dir">songs/</code></div>
+    <div class="row"><button id="code-save" class="accent">💾 지금 곡을 곡 폴더에 저장</button><button id="code-refresh">새로고침</button></div>
+    <label>Claude에게 남기는 메모 <small>(저장할 때 곡 파일에 같이 들어가요)</small>
+      <textarea id="song-brief" rows="3" placeholder="예) 후렴이 좀 심심해요. 베이스를 더 움직이게 하고 마지막은 크게 끝내 주세요."></textarea>
+    </label>
+    <div id="song-list" class="songlist"></div>
+    <details class="small"><summary>Claude Code에게 이렇게 말해 보세요</summary>
+      <ul>
+        <li>"JK-COMPOSER 폴더의 COMPOSER_GUIDE.md를 읽고, 비 오는 밤 재즈 곡을 만들어서 songs 폴더에 저장해 줘."</li>
+        <li>"songs/내곡.json을 describe로 읽고, 후렴을 더 신나게 고쳐서 내곡_v2.json으로 저장해 줘."</li>
+        <li>"songs/내곡.mid를 분석해서 어떤 코드 진행인지 알려 줘."</li>
+      </ul>
+    </details>
+  </div>
+</aside>
+
+<!-- 도움말 -->
+<div class="modal" id="modal-help" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h2>처음이세요? 5분 코스</h2><button class="x" data-close>✕</button></div>
+    <ol class="steps big">
+      <li><b>▶ 재생</b> — 불러온 데모 곡을 먼저 들어보세요. 스페이스바로도 재생/정지해요.</li>
+      <li><b>🎨 컨셉 바꾸기</b> — 로파이, 오케스트라, 8비트… 카드를 누르면 모든 악기가 한꺼번에 바뀌어요. 같은 곡이 완전히 다른 장르가 돼요.</li>
+      <li><b>트랙 줄 고르기</b> — 위쪽 줄(멜로디·베이스·드럼…)을 누르면 아래 건반 화면에서 그 트랙을 고칠 수 있어요. 악기·음량·뮤트(M)·솔로(S)도 줄에서 바꿔요.</li>
+      <li><b>음표 고치기</b> — 빈 곳을 클릭하면 음표 추가, 끌면 이동, 오른쪽 클릭이면 삭제. <i>스케일 표시</i>를 켜 두면 곡의 조에 맞는 줄이 밝게 보여서 틀리지 않아요.</li>
+      <li><b>🤖 Claude</b> — 말로 설명하면 Claude가 곡을 만들어 주고, 내가 고친 곡을 다시 Claude에게 보내 더 다듬을 수도 있어요.</li>
+      <li><b>💾 저장</b> — MIDI(.mid)는 다른 작곡 프로그램에서도 열려요. WAV는 그냥 들을 수 있는 소리 파일이고, <b>연주 영상(.mp4)</b>은 화면과 소리가 합쳐져서 유튜브에 바로 올릴 수 있어요.</li>
+    </ol>
+    <p class="small">💡 작업 내용은 이 브라우저에 자동 저장돼요. 마음에 안 드는 변화는 언제든 <kbd>Ctrl+Z</kbd>.</p>
+    <button class="accent" data-close>시작하기</button>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<div id="dropzone" hidden>🎵 MIDI 파일을 여기에 놓으세요</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

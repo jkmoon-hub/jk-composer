@@ -1,0 +1,31 @@
+# 결과물·큰 파일 폴더 — 실제 파일은 다른 저장 폴더((결과물 폴더)\)에 있고
+# 여기 있는 같은 이름 폴더는 그쪽으로 이어 주는 연결 폴더(junction)예요. git 에는 넣지 않아요.
+/avatars
+/backup
+/demo MIDIs
+/soundfonts
+/video-bgm
+/videos
+/yue2-jobs
+/yue2-jobs-stage2
+/yue2-jobs-stage3
+/yue2-out
+
+# 음원·영상·묶음 파일(코드 폴더 안에 섞여 있어도 기록 안 함)
+*.flac
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.ogg
+*.m4a
+*.zip
+*.npy
+*.sf2
+*.vrm
+
+# 비밀 키·임시 파일
+.env
+node_modules/
+__pycache__/
+*.pyc

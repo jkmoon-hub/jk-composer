@@ -1,0 +1,12 @@
+{
+  "id": "velvet-en",
+  "title": "Velvet Signal",
+  "subtitle": "AI 작곡 · English",
+  "audio": "yue2-out/velvet/en/audio.flac",
+  "audioBytes": 35636162,
+  "audioSeconds": 170.4,
+  "bpm": 124,
+  "key": "Am",
+  "lines": 35,
+  "alignTop1": 0.862
+}

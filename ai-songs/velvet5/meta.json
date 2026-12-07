@@ -1,0 +1,12 @@
+{
+  "id": "velvet5",
+  "title": "Velvet Signal",
+  "subtitle": "AI 작곡 · 5인조 (YuE2)",
+  "audio": "yue2-out/velvet5-mix/velvet5_mix.flac",
+  "audioBytes": 43738945,
+  "audioSeconds": 208.6,
+  "bpm": 125,
+  "key": "E",
+  "lines": 50,
+  "alignTop1": 0.804
+}

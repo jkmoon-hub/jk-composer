@@ -1,0 +1,231 @@
+<title>YuE2 하모니·LoRA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 악보 한 장처럼 한 칼럼, 구간 칩(악보의 % 구간)과 수치 표로 전후를 보여 줌 */
+:root{
+  --paper:#F2F4F7; --sheet:#FFFFFF; --ink:#18202B; --muted:#5B6676; --rule:#D8DEE6;
+  --accent:#0E6E6A; --accent-soft:#DCEFEE; --warn:#9A5B00; --warn-soft:#FBEFD9; --miss:#B4232A; --miss-soft:#F8E1E2;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11161D; --sheet:#171E27; --ink:#E6EBF1; --muted:#9AA6B5; --rule:#2B3542;
+  --accent:#4FC3BC; --accent-soft:#16312F; --warn:#E3A84E; --warn-soft:#33270F; --miss:#F07A80; --miss-soft:#3A1C1F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11161D; --sheet:#171E27; --ink:#E6EBF1; --muted:#9AA6B5; --rule:#2B3542;
+  --accent:#4FC3BC; --accent-soft:#16312F; --warn:#E3A84E; --warn-soft:#33270F; --miss:#F07A80; --miss-soft:#3A1C1F; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.2;margin:0;text-wrap:balance;font-weight:700}
+.lede{color:var(--muted);margin:0;max-width:64ch}
+section{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:24px clamp(16px,4vw,32px);display:flex;flex-direction:column;gap:14px;min-width:0}
+h2{font-size:21px;margin:0;text-wrap:balance}
+h3{font-size:16px;margin:6px 0 0}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sum{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:var(--paper)}
+.sum b{font-size:16px}
+.sum span{color:var(--muted);font-size:14px}
+.tablebox{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--accent);font-weight:500}
+.lane{display:flex;flex-direction:column;gap:6px}
+.lane .lab{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--f-mono);font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--paper)}
+.chip.pre{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.chip.gone{border-style:dashed;border-color:var(--miss);background:var(--miss-soft);color:var(--miss);text-decoration:line-through}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:13.5px}
+.track{display:flex;flex-direction:column;gap:3px}
+.fill{height:9px;border-radius:5px;background:var(--rule)}
+.fill.new{background:var(--accent)}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14.5px}
+.note b{color:var(--warn)}
+pre{margin:0;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.55}
+ol,ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.two>div{min-width:0;display:flex;flex-direction:column;gap:8px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11.5px;padding:1px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+footer{color:var(--muted);font-size:13px}
+@media (max-width:480px){.bar{grid-template-columns:96px 1fr}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">JK 작곡실 · YuE2 서버 · 2026-11-14</div>
+  <h1>하모니와 LoRA, 이제 우리 서버에서도 됩니다</h1>
+  <p class="lede">YuE2 Studio에만 있던 두 기능을 Studio 공개 코드(MIT)에서 옮겨 와 RunPod 서버 스크립트에 붙였어요. 4090으로 두 번, 모두 12곡을 시험했고 결과와 쓰는 법을 정리했어요.</p>
+</header>
+
+<section>
+  <h2>한눈에</h2>
+  <div class="summary">
+    <div class="sum"><b>하모니: 구간 빠뜨림 해결</b><span>프리코러스를 빠뜨리던 4곡이 모두 10개 구간을 순서대로 다 썼어요.</span></div>
+    <div class="sum"><b>하모니: 코드가 덜 맴돔</b><span>같은 4코드 반복이 줄고 쓰는 코드 종류가 1.2~2.8배로 늘었어요.</span></div>
+    <div class="sum"><b>코드 진행 지정</b><span>후렴·벌스에 정해 준 진행을 악보에 그대로 썼어요.</span></div>
+    <div class="sum"><b>LoRA 37종 사용 가능</b><span>K-pop 슬라이더(112곳)·이탈로 디스코(196곳)가 모델에 붙는 것 확인.</span></div>
+  </div>
+  <p class="muted">확인한 것은 악보와 서버 기록까지예요. 노래가 실제로 더 좋아졌는지는 들어 보셔야 해요(저는 소리를 못 들어요).</p>
+</section>
+
+<section>
+  <h2>하모니는 무엇을 하나</h2>
+  <p>YuE2는 노래를 바로 부르지 않고, 먼저 <b>악보(코드와 구간 이름이 적힌 ABC 악보)</b>를 쓴 뒤 그 악보대로 노래해요. 하모니는 모델이 그 악보를 쓰는 동안, <b>코드 이름과 구간 이름을 적는 순간에만</b> 다음 글자를 고르는 확률을 살짝 고쳐요. 음표와 리듬은 건드리지 않아요.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>설정(Studio 이름)</th><th>하는 일</th><th>시험 값</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">follow_lyrics</td><td>가사의 [Verse]·[Pre-Chorus]·[Chorus]… 순서대로 악보 구간을 쓰게 강제. 다 쓰기 전엔 악보를 못 끝냄.</td><td class="num">켬</td></tr>
+      <tr><td class="mono">strength</td><td>최근 자주 나온 코드일수록 덜 고르게. 한 진행만 계속 도는 것을 막음(0~64).</td><td class="num">8</td></tr>
+      <tr><td class="mono">section_strength</td><td>새 구간이 바로 앞 구간과 같은 코드로 시작하지 않게(0~64).</td><td class="num">6</td></tr>
+      <tr><td class="mono">outside_bonus</td><td>가끔 조성 밖 코드로 벗어나게 가산점(0~20). 시티팝의 색다른 코드용.</td><td class="num">3</td></tr>
+      <tr><td class="mono">progressions</td><td>구간마다 쓸 코드 진행을 직접 지정. 우리 쪽에서 쓸 수 있는 고급 칸이에요.</td><td class="num">필요할 때</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">시험 값은 사장님 Studio 내보내기의 시티팝 곡(Friday Dusk·Stage Lights) 설정과 같아요.</p>
+
+  <h3>구간 순서: 02 Ocean Line (같은 가사·같은 시드)</h3>
+  <div class="lane">
+    <span class="lab">예전(하모니 없음)</span>
+    <div class="chips"><span class="chip">intro</span><span class="chip">verse</span><span class="chip gone">pre-chorus</span><span class="chip">chorus</span><span class="chip">verse</span><span class="chip gone">pre-chorus</span><span class="chip">chorus</span><span class="chip">bridge</span><span class="chip">chorus</span><span class="chip">outro</span></div>
+  </div>
+  <div class="lane">
+    <span class="lab">하모니 켬</span>
+    <div class="chips"><span class="chip">intro</span><span class="chip">verse</span><span class="chip pre">pre-chorus</span><span class="chip">chorus</span><span class="chip">verse</span><span class="chip pre">pre-chorus</span><span class="chip">chorus</span><span class="chip">bridge</span><span class="chip">chorus</span><span class="chip">outro</span></div>
+  </div>
+  <p class="muted">대조군으로 같은 요청을 기능 없이 다시 만들었더니 예전과 악보·소리 토큰이 완전히 같았어요. 그래서 아래 차이는 모두 하모니 때문이에요.</p>
+
+  <h3>시험 결과 (밤 드라이브 4곡)</h3>
+  <div class="tablebox"><table>
+    <thead><tr><th>곡</th><th>빠진 구간</th><th>코드 종류</th><th>같은 4코드 반복</th></tr></thead>
+    <tbody>
+      <tr><td>02 Ocean Line</td><td>프리코러스 2곳 → <span class="up">0</span></td><td class="num">5 → <span class="up">14</span></td><td class="num">10회 → <span class="up">4회</span></td></tr>
+      <tr><td>06 Freeway</td><td>프리코러스 2곳 → <span class="up">0</span></td><td class="num">10 → <span class="up">16</span></td><td class="num">6회 → <span class="up">5회</span></td></tr>
+      <tr><td>07 Goodbye Road</td><td>프리코러스 2곳 → <span class="up">0</span></td><td class="num">9 → <span class="up">12</span></td><td class="num">6회 → <span class="up">2회</span></td></tr>
+      <tr><td>10 Daybreak</td><td>프리코러스 2곳 → <span class="up">0</span></td><td class="num">10 → <span class="up">15</span></td><td class="num">5회 → <span class="up">2회</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="bars" aria-label="코드 종류 수, 예전 대 하모니">
+    <div class="bar"><span>02 Ocean Line</span><div class="track"><div class="fill" style="width:31%"></div><div class="fill new" style="width:88%"></div></div></div>
+    <div class="bar"><span>06 Freeway</span><div class="track"><div class="fill" style="width:63%"></div><div class="fill new" style="width:100%"></div></div></div>
+    <div class="bar"><span>07 Goodbye Road</span><div class="track"><div class="fill" style="width:56%"></div><div class="fill new" style="width:75%"></div></div></div>
+    <div class="bar"><span>10 Daybreak</span><div class="track"><div class="fill" style="width:63%"></div><div class="fill new" style="width:94%"></div></div></div>
+    <p class="muted" style="font-size:13px">코드 종류 수(최대 16). 위 회색 = 예전, 아래 색 = 하모니.</p>
+  </div>
+</section>
+
+<section>
+  <h2>코드 진행 지정</h2>
+  <p>구간 이름별로 코드 진행을 주면, 모델은 그 구간의 코드 기호를 그 순서대로만 써요. 코드가 놓이는 자리와 음표는 모델이 정해요.</p>
+  <div class="two">
+    <div><span class="lab muted">지정한 값 (01 Midnight River, F#m)</span>
+<pre>"progressions": {
+  "verse":  ["F#m7","Bm7","Dmaj7","C#7"],
+  "chorus": ["Dmaj7","C#m7","Bm7","C#7"]
+}</pre></div>
+    <div><span class="lab muted">악보에 쓴 것</span>
+<pre>verse   F#m7 Bm7 Dmaj7 C#7 F#m7 Bm7 …
+chorus  Dmaj7 C#m7 Bm7 C#7 Dmaj7 …
+(두 번째 벌스·후렴도 같음)</pre></div>
+  </div>
+  <p class="muted">지정하지 않은 구간(intro·bridge·outro)은 모델이 자유롭게 써요. 예전엔 빠졌던 프리코러스도 함께 생겼어요.</p>
+</section>
+
+<section>
+  <h2>LoRA는 무엇을 하나</h2>
+  <p>LoRA는 모델에 덧붙이는 작은 보정 파일(12MB~280MB)이에요. 모델 가중치는 그대로 두고, 층마다 작은 몫을 더해서 성향을 한쪽으로 기울여요. 붙는 자리가 두 곳이에요.</p>
+  <div class="two">
+    <div><b><span class="tag">ar</span>작곡 쪽</b><p>악보와 노래 흐름이 바뀌어요. K-pop·힙합·R&amp;B·록·여성/남성 보컬 같은 <b>슬라이더 17종</b>이 여기 붙어요.</p></div>
+    <div><b><span class="tag">nar</span>음향 쪽</b><p>곡은 그대로 두고 <b>소리 질감</b>만 바뀌어요. 80년대 이탈로 디스코·유로디스코·투톤 스카 등이 있어요.</p></div>
+  </div>
+  <h3>시험 결과 (Shine, 같은 시드)</h3>
+  <div class="tablebox"><table>
+    <thead><tr><th>조건</th><th>구간</th><th>같은 4코드 반복</th><th>만드는 시간</th></tr></thead>
+    <tbody>
+      <tr><td>예전(아무것도 없음)</td><td>10개 다 씀</td><td class="num">15회</td><td class="num">약 60초</td></tr>
+      <tr><td>하모니만</td><td>10개 다 씀</td><td class="num"><span class="up">6회</span></td><td class="num">59초</td></tr>
+      <tr><td>K-pop 슬라이더 0.6</td><td>10개 다 씀</td><td class="num">22회</td><td class="num">106초</td></tr>
+      <tr><td>Studio 설정 그대로(K-pop 0.6 + 하모니)</td><td>10개 다 씀</td><td class="num">25회</td><td class="num">112초</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">K-pop 슬라이더는 후크를 반복하는 쪽으로 곡을 기울여요. 반복이 늘어난 건 고장이 아니라 그 LoRA의 성격이에요. 작곡 쪽 LoRA를 켠 곡은 정확하게 걸기 위해 느린 계산 경로로 돌아서 약 1.7배 오래 걸려요.</p>
+  <div class="note"><b>라이선스 주의</b> · K-pop 포함 슬라이더 17종은 비상업(CC BY-NC 4.0)이에요. 수익을 내는 영상에는 쓰지 마세요. 이탈로 디스코·투톤 스카는 CC0(자유)예요. 제가 요청을 만들 때 비상업 LoRA면 경고를 띄워요.</div>
+</section>
+
+<section>
+  <h2>바로 쓰는 법</h2>
+  <ol>
+    <li><b>Studio에서 그대로:</b> Studio에서 하모니·LoRA를 켜고 곡 JSON을 내보내 저에게 주세요. 이제 그 설정이 서버까지 그대로 넘어가요(예전엔 빠졌음).</li>
+    <li><b>말로 부탁:</b> “이 곡 하모니 켜서”, “후렴 진행은 Dmaj7 C#m7 Bm7 C#7로”, “K-pop LoRA 0.5로”처럼 말해 주시면 제가 요청에 넣어요.</li>
+    <li><b>LoRA 빼기:</b> 비상업 문제가 있으면 “LoRA 빼고”라고만 하시면 돼요. 하모니만 남기면 속도도 그대로예요.</li>
+  </ol>
+  <p class="muted">앞으로 제가 만드는 cot=full 요청에는 기본으로 하모니(구간 순서 강제 + 시티팝 값)를 켤게요. 원치 않으시면 말씀해 주세요.</p>
+  <span class="lab muted">서버 요청 파일에 들어가는 모양</span>
+<pre>{
+  "style": "...", "lyrics": "...", "cot": "full", "seed": 831001,
+  "harmony":  { "follow_lyrics": true, "strength": 8, "section_strength": 6, "outside_bonus": 3 },
+  "adapters": [ { "id": "yue2-slider-kpop", "scales": { "ar": 0.6 } } ]
+}</pre>
+</section>
+
+<section>
+  <h2>알아 둘 점</h2>
+  <ul>
+    <li><b>고친 문제 하나:</b> 첫 시험에서 Studio 설정 Shine이 아웃트로를 코드 없이 쓰는 바람에 “마지막 구간에 코드 4개가 있어야 끝낼 수 있다” 규칙에 막혀 악보가 최대 길이까지 늘어났어요. 아웃트로를 300토큰 넘게 쓰면 끝낼 수 있게 규칙을 보완했고, 다시 돌린 두 곡은 정상으로 끝났어요.</li>
+    <li><b>아직 모르는 것:</b> 악보에 프리코러스가 생긴 것까지는 확인했어요. 가수가 그 가사를 실제로 불렀는지는 들어 보시거나 가사 시각 재기를 돌려야 알 수 있어요.</li>
+    <li><b>이탈로 디스코 시험:</b> LoRA 사용법대로 스타일 앞에 <code>italodisco</code>를 붙였더니 곡 자체도 새로 나왔어요. 예전 곡과 1:1 비교가 아니라 소리 질감만 들어 보시면 돼요.</li>
+    <li><b>비용:</b> 4090 서버를 두 번(각 약 17분) 켜서 약 $0.5 썼어요. 두 번 모두 결과를 받은 뒤 바로 정지했고 목록에서 전부 $0.00/hr로 확인했어요.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>추가: 후처리·품질 검사</h2>
+  <p>완성된 음원을 다듬고 불량 곡을 걸러 내는 기능이에요. 서버 없이 사장님 컴퓨터에서 돌아가서 비용이 들지 않아요. Studio 처리 창과 같은 계산을 같은 순서로 해요.</p>
+  <div class="tablebox"><table>
+    <thead><tr><th>단계</th><th>하는 일</th><th>우리 곡에서 실제 변화</th></tr></thead>
+    <tbody>
+      <tr><td>잡음 제거</td><td>조용한 곳에 깔린 쉭 소리를 깎음</td><td>거의 없음(−0.2~−0.7dB): 원래 잡음이 적음</td></tr>
+      <tr><td>리프터</td><td>쉭 소리 게이트 + 10~14kHz 반짝임 줄임</td><td>반짝임 대역 −1.3~−2.3dB</td></tr>
+      <tr><td>보컬 자연화</td><td>기계 같은 고른 떨림을 풀고 금속성 6~10kHz 줄임</td><td>금속성 대역 −2dB, 최고음 −3dB</td></tr>
+      <tr><td>마스터링</td><td>참고곡 하나의 음량·음색에 맞춤</td><td>음량 차이 0.00dB로 맞음(시험용 참고곡은 우리 다른 곡)</td></tr>
+      <tr><td>피크 정규화</td><td>최대 음량까지 끌어올림</td><td>+1~+3dB</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>품질 검사</b>는 두 가지예요. Studio 점수(금속성 고음·끊긴 낱말·쉭 소리)는 그대로 옮겼지만, 우리 곡에서는 두 항목이 늘 같은 값이라 곡을 가려내지 못해요. 그래서 실제로 생기는 불량을 직접 보는 검사를 더했어요.</p>
+  <ul>
+    <li>악보가 최대 길이에서 잘림: 1차 시험의 Shine을 잡아냈어요.</li>
+    <li>가사 구간을 악보에서 빠뜨림: 밤 드라이브 20곡 중 8곡의 프리코러스 누락을 잡았어요. 하모니 곡은 모두 이상 없음이었어요.</li>
+    <li>소리 쪽 불량: 곡 중간 무음, 클리핑, 끝이 뚝 끊김.</li>
+  </ul>
+  <p class="muted">이제 서버에서 곡을 받아 청취 파일을 만들 때 <code>품질.txt</code>가 같이 생겨요. “확인 필요” 곡이 위쪽에 와요. 단계별 비교 청취는 <code>yue2-out/post-test-listen/</code>에 있어요(3곡, 후렴 구간을 원본→잡음제거→리프터→자연화→전체 순으로 이어 붙임).</p>
+  <div class="note"><b>쓰는 법</b> · “이 곡 리프터랑 자연화 걸어 줘”, “이 곡 느낌으로 마스터링”처럼 말해 주세요. 마스터링은 원하는 느낌의 참고곡 파일이 하나 필요해요. Studio에서 내보낸 곡 JSON에는 후처리 설정이 들어 있지 않아요(Studio 처리 창은 완성곡에 따로 거는 기능이에요). 그래서 말로 정하거나 기본값을 써요.</div>
+</section>
+
+<section>
+  <h2>파일 위치</h2>
+  <div class="tablebox"><table>
+    <thead><tr><th>무엇</th><th>어디</th></tr></thead>
+    <tbody>
+      <tr><td>비교 청취(16개 + 목차)</td><td class="mono">JK-COMPOSER/yue2-out/ext-test-listen/</td></tr>
+      <tr><td>시험 결과 원본</td><td class="mono">yue2-out/ext-test/, yue2-out/ext-test2/</td></tr>
+      <tr><td>새 기능 코드</td><td class="mono">yue2-server/yue2_ext.py, run_batch.py, adapter-catalog.json</td></tr>
+      <tr><td>Studio 가져오기 도구</td><td class="mono">tools/yue2-studio-import.mjs (--no-harmony, --no-lora, --lora id:세기)</td></tr>
+      <tr><td>후처리·품질 검사</td><td class="mono">yue2-post/post.py (quality · process · compare · batch), audio_post.py</td></tr>
+      <tr><td>후처리 비교 청취</td><td class="mono">yue2-out/post-test-listen/ (목차.txt)</td></tr>
+      <tr><td>분석 보고서</td><td class="mono">yue2-test/스튜디오_분석_보고서.md</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>출처: YuE2 Studio·yue2.cpp(MIT, timoncool)의 harmony.h·adapter.h와 audio-post(후처리·품질 검사)를 파이썬으로 다시 씀. LoRA 파일은 각 제작자의 라이선스를 따름.</footer>
+</div>

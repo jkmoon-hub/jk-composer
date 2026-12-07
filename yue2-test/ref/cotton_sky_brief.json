@@ -1,0 +1,9 @@
+{
+ "title": "Cotton Sky (뉴진스 스타일 데모)",
+ "bpm": 130,
+ "timeSig": [4, 4],
+ "key": "A minor",
+ "brief": "뉴진스 스타일(분위기만 닮게: Y2K, UK 가라지 2-step·저지 클럽 킥, 숨결 섞인 부드러운 목소리, 짧고 반복되는 훅). 76마디(약 2:20). 구조: 인트로4 / 벌스8 / 프리코러스4 / 코러스8 / 간주4 / 벌스8 / 프리코러스4 / 코러스8 / 브릿지8 / 마지막 코러스8 / 아웃트로4. 실존 가수 이름은 스타일 문장에 쓰지 않는다.",
+ "sections": [["intro",4],["verse",8],["pre-chorus",4],["chorus",8],["interlude",4],["verse",8],["pre-chorus",4],["chorus",8],["bridge",8],["chorus",8],["outro",4]],
+ "tracks": []
+}

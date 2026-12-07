@@ -1,0 +1,15 @@
+{
+  "style": "Korean, Japanese city pop inspired, bittersweet farewell drive, gentle Rhodes electric piano, soft fretless bass, clean guitar, warm string pads, slow groove, tender nostalgic and healing mood, smooth female vocal with soft stacked harmonies, glossy retro 80s production, 90 BPM",
+  "lyrics": "[Intro]\n\n[Verse 1]\n너와 자주 달리던 이 길\n오늘은 나 혼자 지나가\n조수석은 비어 있고\n네 향기만 아직 남아 있어\n\n[Pre-Chorus]\n그 노래가 흘러나와\n나도 몰래 따라 부르네\n\n[Chorus]\n우리 둘이 웃던 밤길\nGoodbye 그 밤에 두고 와\n반짝이던 너의 눈빛\nGoodbye 이제는 괜찮아\n\n[Verse 2]\n같은 신호 같은 골목길\n모든 게 그대로인데\n달라진 건 나 하나뿐\n그래도 이 밤은 참 따뜻해\n\n[Pre-Chorus]\n그 노래가 흘러나와\n나도 몰래 따라 부르네\n\n[Chorus]\n우리 둘이 웃던 밤길\nGoodbye 그 밤에 두고 와\n반짝이던 너의 눈빛\nGoodbye 이제는 괜찮아\n\n[Bridge]\n안녕 내 사랑아\n고마웠어요\n\n[Chorus]\n우리 둘이 웃던 밤길\nGoodbye 그 밤에 두고 와\n반짝이던 너의 눈빛\nGoodbye 이제는 괜찮아\n\n[Outro]\nGoodbye\n",
+  "cot": "full",
+  "seed": 832007,
+  "abc": null,
+  "cfg_scale": null,
+  "harmony": {
+    "follow_lyrics": true,
+    "strength": 8,
+    "section_strength": 6,
+    "outside_bonus": 3
+  },
+  "id": "harmony-07-goodbye-road-b"
+}

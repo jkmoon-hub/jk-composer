@@ -1,0 +1,805 @@
+{
+ "version": 1,
+ "source": "YuE2 Studio config/adapter-catalog.json (MIT, github.com/timoncool/YuE2-Studio) — 각 LoRA 는 자기 라이선스를 따름",
+ "adapters": [
+  {
+   "id": "yue2-instrumental",
+   "kind": "composition",
+   "author": "Mothersuperior",
+   "page": "https://huggingface.co/Mothersuperior/YuE2-instrumental-cot-full-loras",
+   "scales": {
+    "ar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/Mothersuperior/YuE2-instrumental-cot-full-loras/resolve/947f2f4b28978b2b6c3e316e6a87925c76bf3c4b/ar_lora_inst_v3abc.bf16.safetensors",
+     "file": "ar_lora_inst_v3abc.bf16.safetensors",
+     "bytes": 139502088
+    }
+   ],
+   "name_ko": "인스트루멘털",
+   "desc_en": "Songs without vocals. Write [instrumental] or only section tags such as [intro] [verse] [chorus] in the lyrics; the score mode works best."
+  },
+  {
+   "id": "yue2-industrial-rock",
+   "kind": "style",
+   "author": "monsterovich",
+   "page": "https://huggingface.co/monsterovich/yue2-industrial-rock-lora",
+   "scales": {
+    "ar": 1,
+    "nar": 0.5
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/monsterovich/yue2-industrial-rock-lora/resolve/a71706d59e2874f1e6db9aa10e8da5cc19e6c924/adapter-ar-179/lora.safetensors",
+     "file": "industrial-ar.safetensors",
+     "bytes": 34907280
+    },
+    {
+     "url": "https://huggingface.co/monsterovich/yue2-industrial-rock-lora/resolve/a71706d59e2874f1e6db9aa10e8da5cc19e6c924/adapter-nar-179-v2/lora.safetensors",
+     "file": "industrial-nar.safetensors",
+     "bytes": 140046120
+    }
+   ],
+   "name_ko": "인더스트리얼 록",
+   "desc_en": "Heavy machine rhythms and distorted guitars. Changes both the composition and the sound."
+  },
+  {
+   "id": "yue2-epic-trailer",
+   "kind": "style",
+   "author": "monsterovich",
+   "page": "https://huggingface.co/monsterovich/yue2-steps-from-hell",
+   "scales": {
+    "ar": 0.5,
+    "nar": 0.375
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/monsterovich/yue2-steps-from-hell/resolve/bc84ad1867158e1112ab9601c74b338847d9dff2/adapter-ar-195/lora.safetensors",
+     "file": "epic-ar.safetensors",
+     "bytes": 34907280
+    },
+    {
+     "url": "https://huggingface.co/monsterovich/yue2-steps-from-hell/resolve/bc84ad1867158e1112ab9601c74b338847d9dff2/adapter-nar-194/lora.safetensors",
+     "file": "epic-nar.safetensors",
+     "bytes": 140046120
+    }
+   ],
+   "name_ko": "에픽 트레일러",
+   "desc_en": "Cinematic epic in the manner of trailer music: choirs, brass, big drums."
+  },
+  {
+   "id": "yue2-sv-billie",
+   "kind": "artist",
+   "author": "HaileyStorm",
+   "page": "https://huggingface.co/HaileyStorm/sv-billie-yue2-lora",
+   "trigger": "sv_billie",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/HaileyStorm/sv-billie-yue2-lora/resolve/94fe9fbf5dfd3e97eefeb3ef54e2801eb3b69077/sv_billie.safetensors",
+     "file": "sv_billie.safetensors",
+     "bytes": 117500888
+    }
+   ],
+   "name_ko": "SV Billie",
+   "desc_en": "An artist LoRA: breathy intimate vocals over soft modern pop."
+  },
+  {
+   "id": "yue2-dreampop",
+   "kind": "style",
+   "author": "atomtanstudio",
+   "page": "https://huggingface.co/atomtanstudio/lora-library",
+   "trigger": "sv_dreampop",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/atomtanstudio/lora-library/resolve/b5727622224c267030be0054464d953188edba49/yue2/dreampop/dreampop_sv_dreampop.safetensors",
+     "file": "dreampop_sv_dreampop.safetensors",
+     "bytes": 234969024
+    }
+   ],
+   "name_ko": "드림 팝",
+   "desc_en": "Hazy reverb guitars and floating vocals. Works best with the score off."
+  },
+  {
+   "id": "yue2-oldschool-hiphop",
+   "kind": "style",
+   "author": "atomtanstudio",
+   "page": "https://huggingface.co/atomtanstudio/lora-library",
+   "trigger": "sv_oldschoolhiphop",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/atomtanstudio/lora-library/resolve/b5727622224c267030be0054464d953188edba49/yue2/oldschoolhiphop/sv_oldschoolhiphop.safetensors",
+     "file": "sv_oldschoolhiphop.safetensors",
+     "bytes": 234969024
+    }
+   ],
+   "name_ko": "올드스쿨 힙합",
+   "desc_en": "Boom-bap drums, dusty samples and nineties flow. Works best with the score off."
+  },
+  {
+   "id": "yue2-militant-reggae",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-mltnt-militant-reggae",
+   "trigger": "mltnt",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-mltnt-militant-reggae/resolve/a9fedc857cd1f3952be3177326c76526abcea53a/mltnt_steppers.safetensors",
+     "file": "mltnt_steppers.safetensors",
+     "bytes": 177279888
+    }
+   ],
+   "name_ko": "밀리턴트 레게",
+   "desc_en": "Modern militant roots reggae: raspy patois vocals, steppers grooves, deep sub bass. Start the style with mltnt and one descriptive sentence."
+  },
+  {
+   "id": "yue2-chanson-francaise",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-chnsn-chanson-francaise",
+   "trigger": "chnsn",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-chnsn-chanson-francaise/resolve/e34acbcb1a14e818855093ea0dede46bf3cb1bd6/chnsn_montmartre.safetensors",
+     "file": "chnsn_montmartre.safetensors",
+     "bytes": 117500808
+    }
+   ],
+   "name_ko": "샹송",
+   "desc_en": "French chanson with expressive voices, clean breaths and whispers. Start the style with chnsn and one descriptive sentence."
+  },
+  {
+   "id": "yue2-qawwali",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-qwwl-qawwali-sufi-tabla",
+   "trigger": "qwwl",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-qwwl-qawwali-sufi-tabla/resolve/6e5d0344b8ad9c4a799e93416953d5e0698c62af/qwwl_mehfil.safetensors",
+     "file": "qwwl_mehfil.safetensors",
+     "bytes": 177279760
+    }
+   ],
+   "name_ko": "카왈리",
+   "desc_en": "Sufi qawwali as a live party performs it: a lead voice, a male chorus, harmonium, tabla and handclaps. Start the style with qwwl and describe the delivery."
+  },
+  {
+   "id": "yue2-bulgarian-voices",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-blgr-bulgarian-voices",
+   "trigger": "blgr",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-blgr-bulgarian-voices/resolve/de8ab624782e4f936383a499aca5aa38f8f719c4/blgr_rhodope.safetensors",
+     "file": "blgr_rhodope.safetensors",
+     "bytes": 177279960
+    }
+   ],
+   "name_ko": "불가리아 보이스",
+   "desc_en": "The Bulgarian women's choir: a cappella, and fusion with trap, jungle or tribal house. Start the style with blgr; language Bulgarian."
+  },
+  {
+   "id": "yue2-folk-troubadour",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-trbdr-folk-troubadour",
+   "trigger": "trbdr",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-trbdr-folk-troubadour/resolve/078b19e52baebaa71463ea94afac5ce13abfe29a/trbdr_broadside.safetensors",
+     "file": "trbdr_broadside.safetensors",
+     "bytes": 117500816
+    }
+   ],
+   "name_ko": "포크 트루바두르",
+   "desc_en": "Storytelling folk: protest ballads, hymns, fingerpicked waltzes. Start the style with trbdr and describe the delivery."
+  },
+  {
+   "id": "yue2-canzone-italiana",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-cnzn-canzone-italiana",
+   "trigger": "cnzn",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-cnzn-canzone-italiana/resolve/89508af770d21ea26215603fdd777f182ba4ecee/cnzn_sanremo.safetensors",
+     "file": "cnzn_sanremo.safetensors",
+     "bytes": 177279960
+    }
+   ],
+   "name_ko": "칸초네",
+   "desc_en": "The Sanremo-era Italian ballad: a warm raspy baritone, piano, strings and a sweeping chorus, sung in Italian. Start the style with cnzn."
+  },
+  {
+   "id": "yue2-raspy-rock-soul",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-grvl-raspy-rock-soul",
+   "trigger": "grvl",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-grvl-raspy-rock-soul/resolve/4fec3b8491bf217d9320b509c3933d5963dae5a3/grvl_thunder.safetensors",
+     "file": "grvl_thunder.safetensors",
+     "bytes": 117500808
+    }
+   ],
+   "name_ko": "허스키 록 소울",
+   "desc_en": "A raspy, gravelly female powerhouse: cool half-spoken verses that climb into belted choruses, from 1960s rhythm and blues to arena soul-rock. English lyrics. Start the style with grvl; score mode full."
+  },
+  {
+   "id": "yue2-quiet-storm",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-qtstrm-quiet-storm",
+   "trigger": "qtstrm",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-qtstrm-quiet-storm/resolve/7f8ac94880f5942e358956eb270cb925638685da/qtstrm_midnight.safetensors",
+     "file": "qtstrm_midnight.safetensors",
+     "bytes": 117500808
+    }
+   ],
+   "name_ko": "콰이어트 스톰 R&B",
+   "desc_en": "Late-night 1980s and 1990s quiet storm: a sweet, sultry female lead over deep bass, electric piano, pads and slow drum machines, with tenor sax on the sophisti-pop side. Start the style with qtstrm and name the voice: smoky contralto, breathy soprano, husky contralto or soulful mezzo."
+  },
+  {
+   "id": "yue2-dark-sufi",
+   "kind": "style",
+   "author": "becausereasons",
+   "page": "https://huggingface.co/becausereasons/yue2-qwwl-qawwali-sufi-tabla",
+   "trigger": "drksf",
+   "scales": {
+    "ar": 1,
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/becausereasons/yue2-qwwl-qawwali-sufi-tabla/resolve/2f91d3ebff149b3661535c823e978d815097ca84/drksf_midnight.safetensors",
+     "file": "drksf_midnight.safetensors",
+     "bytes": 177279760
+    }
+   ],
+   "name_ko": "다크 수피 퓨전",
+   "desc_en": "A qawwali voice in dark studio production: long aching held notes and sargam runs over ambient guitar, synth textures, deep bass and slow heavy beats. Start the style with drksf; works best with the score off and syllable lyrics (Aaa, Sa re ga ma)."
+  },
+  {
+   "id": "yue2-melodic-death-metal",
+   "kind": "style",
+   "author": "pduncan",
+   "page": "https://huggingface.co/pduncan/YuE2_Deathmetalv1_lora",
+   "trigger": "deathmetal",
+   "scales": {
+    "ar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/pduncan/YuE2_Deathmetalv1_lora/resolve/84ff5f6fe5ad1d9db10b05cc258fe881f590b1e2/deathmetalv1_step-000600.safetensors",
+     "file": "deathmetalv1_step-000600.safetensors",
+     "bytes": 278968264
+    }
+   ],
+   "name_ko": "멜로딕 데스메탈",
+   "desc_en": "Melodic death metal: growled vocals over harmonised guitars and blast beats. Start the style with deathmetal."
+  },
+  {
+   "id": "yue2-1980s-eurodisco",
+   "kind": "style",
+   "author": "James E. Petts",
+   "page": "https://huggingface.co/jamespetts/yue2-1980s-eurodisco-lora",
+   "trigger": "eurodisco",
+   "scales": {
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/jamespetts/yue2-1980s-eurodisco-lora/resolve/cf5b6ba39f1aaf1b5855d0cace2547c4d216fcb1/yue2_1980s_eurodisco_unfused.safetensors",
+     "file": "yue2_1980s_eurodisco_unfused.safetensors",
+     "bytes": 69772300
+    }
+   ],
+   "name_ko": "1980년대 유로디스코",
+   "desc_en": "1980s Eurodisco production: wall-of-sound synths, chorused bass, four-on-the-floor drums and 80s studio gloss. Start the style with eurodisco. Changes the sound, not the composition."
+  },
+  {
+   "id": "yue2-1980s-italo-disco",
+   "kind": "style",
+   "author": "James E. Petts",
+   "page": "https://huggingface.co/jamespetts/yue2-1980s-italo-disco-lora",
+   "license": "CC0-1.0",
+   "trigger": "italodisco",
+   "scales": {
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/jamespetts/yue2-1980s-italo-disco-lora/resolve/3e26123e7c8b970058c8d8915c80245f3d996cd7/yue2_1980s_italo_disco_engine_unfused.safetensors",
+     "file": "yue2_1980s_italo_disco_engine_unfused.safetensors",
+     "bytes": 69772302
+    }
+   ],
+   "name_ko": "1980년대 이탈로 디스코",
+   "desc_en": "1980s Italo disco production: arpeggiated synths, vocoder colour, octave bass and drum machines. Start the style with italodisco. Changes the sound, not the composition."
+  },
+  {
+   "id": "yue2-1980s-two-tone-ska",
+   "kind": "style",
+   "author": "James E. Petts",
+   "page": "https://huggingface.co/jamespetts/yue2-1980s-two-tone-ska-lora",
+   "license": "CC0-1.0",
+   "trigger": "twotone",
+   "scales": {
+    "nar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/jamespetts/yue2-1980s-two-tone-ska-lora/resolve/d1619dcec6c81041510938f58b79c1364d42def4/yue2_1980s_two_tone_ska_unfused.safetensors",
+     "file": "yue2_1980s_two_tone_ska_unfused.safetensors",
+     "bytes": 69772303
+    }
+   ],
+   "name_ko": "1980년대 투톤 스카",
+   "desc_en": "Early 1980s British two-tone ska: offbeat guitar skank, organ shuffle, walking bass and brass stabs. Start the style with twotone. Changes the sound, not the composition."
+  },
+  {
+   "id": "yue2-keygen-music",
+   "kind": "style",
+   "author": "monsterovich",
+   "page": "https://huggingface.co/monsterovich/yue2-keygen-music-lora",
+   "license": "not stated by the author",
+   "scales": {
+    "ar": 0.3,
+    "nar": 0.5
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/monsterovich/yue2-keygen-music-lora/resolve/c1ff6ec5b3907673ece0d245725addce340082ed/adapter-ar/lora.safetensors",
+     "file": "keygen-ar.safetensors",
+     "bytes": 69772944
+    },
+    {
+     "url": "https://huggingface.co/monsterovich/yue2-keygen-music-lora/resolve/c1ff6ec5b3907673ece0d245725addce340082ed/adapter-nar/lora.safetensors",
+     "file": "keygen-nar.safetensors",
+     "bytes": 140046120
+    }
+   ],
+   "name_ko": "키젠 음악",
+   "desc_en": "The chiptune and tracker sound of software keygens: bright square leads, arpeggios and punchy techno drums. Trained on instrumentals, so it suits songs without vocals. Changes both the composition and the sound."
+  },
+  {
+   "id": "yue2-instrumental-kto",
+   "kind": "composition",
+   "author": "stevensu",
+   "page": "https://huggingface.co/stevensu/YuE2-3B-instrumental-kto-lora",
+   "license": "CC-BY-NC-4.0",
+   "scales": {
+    "ar": 1
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/stevensu/YuE2-3B-instrumental-kto-lora/resolve/e41653af9f59c963238c41217be04c1dd001529b/adapter.safetensors",
+     "file": "instrumental-kto.safetensors",
+     "bytes": 69773128
+    }
+   ],
+   "name_ko": "보컬 없는 연주곡",
+   "desc_en": "Keeps an instrumental really instrumental: without it, about half of the songs asked for without vocals still sing, hum or chant. Only for songs without lyrics - write section tags alone; arrangements come out a little simpler. Changes the composition, not the sound."
+  },
+  {
+   "id": "yue2-slider-female",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/female_v2_distilled_rank8.safetensors",
+     "file": "female_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "여성 보컬",
+   "desc_en": "One adult female lead, with the song's phrasing and timbre intact"
+  },
+  {
+   "id": "yue2-slider-male",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/male_v2_distilled_rank8.safetensors",
+     "file": "male_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "남성 보컬",
+   "desc_en": "One adult male lead, with the song's phrasing and timbre intact"
+  },
+  {
+   "id": "yue2-slider-pop",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/pop_v2_distilled_rank8.safetensors",
+     "file": "pop_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "팝",
+   "desc_en": "Clear hooks, crisp drums and a polished chorus"
+  },
+  {
+   "id": "yue2-slider-hiphop",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/hiphop_v2_distilled_rank8.safetensors",
+     "file": "hiphop_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "힙합",
+   "desc_en": "Rapped verses, deep sub bass and nimble hats"
+  },
+  {
+   "id": "yue2-slider-rnb",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/rnb_v2_distilled_rank8.safetensors",
+     "file": "rnb_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "R&B",
+   "desc_en": "Warm keys, deep pocket and fluid vocal phrasing"
+  },
+  {
+   "id": "yue2-slider-indie-rock",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/indie-rock_v2_distilled_rank8.safetensors",
+     "file": "indie-rock_v2_distilled_rank8.safetensors",
+     "bytes": 12891952
+    }
+   ],
+   "name_ko": "인디 록",
+   "desc_en": "Chiming guitars, moving bass and a human drum kit"
+  },
+  {
+   "id": "yue2-slider-pop-punk",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/pop-punk_v2_distilled_rank8.safetensors",
+     "file": "pop-punk_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "팝 펑크",
+   "desc_en": "Palm-muted power chords and driving chorus drums"
+  },
+  {
+   "id": "yue2-slider-metal",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/metal_v2_distilled_rank8.safetensors",
+     "file": "metal_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "메탈",
+   "desc_en": "Heavy guitar riffs, tight kicks and big melodic choruses"
+  },
+  {
+   "id": "yue2-slider-country",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/country_v2_distilled_rank8.safetensors",
+     "file": "country_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "컨트리",
+   "desc_en": "Acoustic strum, twangy fills and an easy backbeat"
+  },
+  {
+   "id": "yue2-slider-acoustic-folk",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/acoustic-folk_v2_distilled_rank8.safetensors",
+     "file": "acoustic-folk_v2_distilled_rank8.safetensors",
+     "bytes": 12891952
+    }
+   ],
+   "name_ko": "어쿠스틱 포크",
+   "desc_en": "Fingerpicked strings and a warm small-room performance"
+  },
+  {
+   "id": "yue2-slider-house",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/house_v2_distilled_rank8.safetensors",
+     "file": "house_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "하우스",
+   "desc_en": "Steady club kick, offbeat hats and a rolling bass line"
+  },
+  {
+   "id": "yue2-slider-disco-funk",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/disco-funk_v2_distilled_rank8.safetensors",
+     "file": "disco-funk_v2_distilled_rank8.safetensors",
+     "bytes": 12891952
+    }
+   ],
+   "name_ko": "디스코 펑크",
+   "desc_en": "Elastic bass, clipped guitar and bright dance-floor strings"
+  },
+  {
+   "id": "yue2-slider-kpop",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/kpop_v2_distilled_rank8.safetensors",
+     "file": "kpop_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "K-pop",
+   "desc_en": "Sharp synth hooks, tight edits and a big chorus lift"
+  },
+  {
+   "id": "yue2-slider-reggaeton",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/reggaeton_v2_distilled_rank8.safetensors",
+     "file": "reggaeton_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "레게톤",
+   "desc_en": "Dembow drums, rounded sub bass and clipped melodic hooks"
+  },
+  {
+   "id": "yue2-slider-afrobeats",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/afrobeats_v2_distilled_rank8.safetensors",
+     "file": "afrobeats_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "아프로비트",
+   "desc_en": "Interlocking percussion, melodic bass and buoyant guitar"
+  },
+  {
+   "id": "yue2-slider-lofi",
+   "kind": "slider",
+   "author": "ntc-ai",
+   "page": "https://huggingface.co/ntc-ai/yue2-particle-sliders",
+   "scales": {
+    "ar": 1
+   },
+   "range": [
+    0,
+    1
+   ],
+   "files": [
+    {
+     "url": "https://huggingface.co/ntc-ai/yue2-particle-sliders/resolve/31649319eee53e6da999cc4aff3e081d213f7911/distilled-rank8-v2/native/lofi_v2_distilled_rank8.safetensors",
+     "file": "lofi_v2_distilled_rank8.safetensors",
+     "bytes": 12891944
+    }
+   ],
+   "name_ko": "로파이",
+   "desc_en": "Soft swung drums, mellow keys and gentle tape warmth"
+  },
+  {
+   "id": "yue2-companion-v9",
+   "kind": "nar",
+   "author": "Mothersuperior",
+   "page": "https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4",
+   "license": "확인 필요(모델 페이지)",
+   "trigger": "",
+   "scales": {
+    "nar": 1.0
+   },
+   "files": [
+    {
+     "url": "https://huggingface.co/Mothersuperior/yue2-mothersuperior-realaudio-tokenizer-v4/resolve/main/nar_lora_joint_v9.safetensors",
+     "bytes": 140560592
+    }
+   ],
+   "name_ko": "보조 디코더 v9 (HOT-Step·Studio 학습 LoRA 와 함께 씀)",
+   "desc_en": "Decoder companion adapter paired with the v9 tokenizer head; HOT-Step keeps it frozen in the decoder during joint training, so trained NAR adapters should be applied on top of it. Also replaces vae2llm/llm2vae weights."
+  }
+ ]
+}

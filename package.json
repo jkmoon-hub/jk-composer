@@ -1,0 +1,12 @@
+{
+  "name": "jk-composer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "초보도 쉽게 쓰는 작곡 스튜디오 — MIDI 불러오기, 컨셉별 악기 일괄 변경, Claude 연동",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node tools/demos/sunny-pop.mjs",
+    "describe": "node tools/describe.mjs"
+  }
+}

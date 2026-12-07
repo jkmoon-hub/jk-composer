@@ -1,0 +1,12 @@
+{
+  "id": "velvet-ko-sing",
+  "title": "Velvet Signal",
+  "subtitle": "AI 작곡 · 한영 혼합(가창 표기)",
+  "audio": "yue2-out/velvet/ko_sing/audio.flac",
+  "audioBytes": 33995622,
+  "audioSeconds": 170.4,
+  "bpm": 124,
+  "key": "Am",
+  "lines": 35,
+  "alignTop1": 0.939
+}

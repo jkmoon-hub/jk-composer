@@ -1,0 +1,18 @@
+{
+  "id": "rap-shorts",
+  "title": "클라우드 랩",
+  "subtitle": "AI 작곡 · 한국어 랩",
+  "shorts": {
+    "badge": "광고 · 추천 링크 포함",
+    "footer": "RunPod 추천 링크는 설명란에!\n가입하면 제작자도 크레딧을 받아요",
+    "title": "그래픽카드 없이 AI 랩 만들기 (클라우드 GPU) #Shorts",
+    "description": "※ 광고 표기: 이 영상의 RunPod 링크는 추천 링크이며, 이 링크로 가입·충전하시면 제작자도 크레딧 보상을 받습니다. 가입자 보너스와 조건은 RunPod 정책에 따라 바뀔 수 있어요.\nRunPod 가입(추천 링크): https://runpod.io?ref=3lyh4lt3\n\n이 노래는 AI(YuE2)가 만들었고, 서버는 RunPod RTX 4090 을 빌렸어요. 서버를 켜 둔 시간만큼 요금이 나오니 끝나면 꼭 Stop 하세요(Stop 하면 서버 안 파일은 지워져요).\n따라 하는 방법: https://claude.ai/artifact/LNkwF1KT9Q4CE9NLZtuEjn\n\n음악: YuE2 · #YuE2 · 영상: JK 작곡실\n#Shorts #AI작곡 #RunPod #클라우드GPU"
+  },
+  "audio": "yue2-out/rap-final/std_s2043/audio.flac",
+  "audioBytes": 35569077,
+  "audioSeconds": 189.9,
+  "bpm": 92,
+  "key": "D#m",
+  "lines": 30,
+  "alignTop1": 0.8
+}

@@ -1,0 +1,650 @@
+<title>YuE2 클라우드 작곡 가이드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 한 줄 폭 읽기 문서. 단계는 실제 순서라 번호를 붙이고, 코드는 복사 막대가 달린 블록으로 */
+:root { --bg:#f4f6f9; --panel:#ffffff; --fg:#161b26; --dim:#5a6478; --line:#d8dee9; --accent:#0a62c9; --accent-fg:#ffffff; --warn-bg:#fff4e0; --warn-fg:#7a4a00; --warn-line:#f0c987; --code-bg:#10151f; --code-fg:#dfe6f2; --code-bar:#1a2130; --ok:#0b7a53;
+  --sans:"IBM Plex Sans KR","Noto Sans KR","Malgun Gothic",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e131b; --panel:#151b26; --fg:#e6ebf3; --dim:#97a3b8; --line:#273044; --accent:#6aaaff; --accent-fg:#071426; --warn-bg:#2b2110; --warn-fg:#f3c77a; --warn-line:#5a4318; --code-bg:#0a0e15; --code-fg:#dfe6f2; --code-bar:#161d2a; --ok:#4cd6a1; color-scheme:dark; } }
+:root[data-theme="dark"] { --bg:#0e131b; --panel:#151b26; --fg:#e6ebf3; --dim:#97a3b8; --line:#273044; --accent:#6aaaff; --accent-fg:#071426; --warn-bg:#2b2110; --warn-fg:#f3c77a; --warn-line:#5a4318; --code-bg:#0a0e15; --code-fg:#dfe6f2; --code-bar:#161d2a; --ok:#4cd6a1; color-scheme:dark; }
+body { background:var(--bg); color:var(--fg); font-family:var(--sans); font-size:16px; line-height:1.7; padding-block:28px 64px; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:28px; min-width:0; }
+h1 { font-size:clamp(26px, 5vw, 36px); line-height:1.25; margin:0; text-wrap:balance; letter-spacing:-0.01em; }
+h2 { font-size:21px; margin:0 0 10px; text-wrap:balance; }
+h3 { font-size:16px; margin:18px 0 6px; }
+p { margin:8px 0; }
+a { color:var(--accent); }
+.lead { color:var(--dim); font-size:17px; margin:10px 0 0; }
+.notice { background:var(--warn-bg); color:var(--warn-fg); border:1px solid var(--warn-line); border-radius:8px; padding:12px 14px; font-size:15px; }
+.notice b { color:inherit; }
+section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; min-width:0; }
+.step { display:flex; gap:12px; align-items:baseline; }
+.step .n { flex:none; min-width:28px; height:28px; border-radius:50%; background:var(--accent); color:var(--accent-fg); font-weight:700; display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px 18px; margin:10px 0 0; padding:0; list-style:none; }
+.facts li { padding-left:2px; font-size:15px; min-width:0; }
+.facts b { display:block; font-size:12px; letter-spacing:.06em; color:var(--dim); font-weight:500; text-transform:uppercase; }
+.cta { display:inline-block; background:var(--accent); color:var(--accent-fg); text-decoration:none; font-weight:700; padding:11px 18px; border-radius:8px; margin:6px 0; }
+.cta:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.code { border:1px solid var(--line); border-radius:8px; overflow:hidden; margin:10px 0; background:var(--code-bg); min-width:0; }
+.code-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--code-bar); color:#9fb0c8; font:500 12px var(--mono); padding:6px 10px; }
+.copy { font:600 12px var(--sans); background:transparent; color:#cfe0ff; border:1px solid #3a4a66; border-radius:6px; padding:3px 10px; cursor:pointer; }
+.copy:hover { background:#24304a; }
+pre { margin:0; padding:12px 14px; overflow-x:auto; color:var(--code-fg); font:400 13px/1.6 var(--mono); white-space:pre; tab-size:2; }
+code { font-family:var(--mono); font-size:.92em; background:color-mix(in srgb, var(--accent) 10%, transparent); padding:1px 5px; border-radius:4px; }
+details { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:8px 0; background:var(--panel); }
+summary { cursor:pointer; font-weight:500; }
+ol, ul { padding-left:22px; margin:8px 0; }
+li { margin:4px 0; }
+.dim { color:var(--dim); }
+.tbl { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:15px; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--dim); font-weight:500; font-size:13px; }
+footer { color:var(--dim); font-size:13px; }
+@media (max-width:520px) { section { padding:16px; } }
+@media (prefers-reduced-motion: no-preference) { .copy { transition:background .15s; } }
+</style>
+
+<main>
+  <header>
+    <h1>YuE2 클라우드 작곡 가이드</h1>
+    <p class="lead">그래픽카드가 없는 컴퓨터에서도 RunPod 클라우드 GPU를 빌려 AI(YuE2)로 곡을 만드는 방법입니다. 제가 실제로 한 순서와 파일을 그대로 적었어요.</p>
+  </header>
+
+  <div class="notice"><b>광고 표기:</b> 아래 RunPod 링크는 추천 링크입니다. 이 링크로 가입하고 충전하시면 제작자도 RunPod 크레딧을 받습니다. 가입자 보너스와 조건은 RunPod 정책에 따라 바뀔 수 있어요.</div>
+
+  <section id="know">
+    <h2>시작하기 전에</h2>
+    <ul class="facts">
+      <li><b>내 컴퓨터</b>사양 상관없음. 인터넷과 크롬이 있으면 됩니다.</li>
+      <li><b>서버 요금</b>RTX 4090 시간당 약 $0.90. 켜 둔 시간만큼 내요.</li>
+      <li><b>한 번 작업 비용</b>제 실측: 5곡 생성에 서버 265초, 설치까지 10분 안팎, 약 $0.2 (GPU 상황에 따라 달라요).</li>
+      <li><b>곡 길이</b>보통 약 3분. 구성에 따라 짧게 끝나는 곡도 있어요.</li>
+    </ul>
+    <h3>꼭 알아 둘 것</h3>
+    <ul>
+      <li><b>서버를 Stop 하면 안의 파일이 전부 지워집니다.</b> 결과를 내려받아 확인한 뒤에 Stop 하세요. Stop 하지 않고 두면 계속 과금돼요.</li>
+      <li>Stop 한 서버는 GPU를 다른 사람이 가져가 다시 안 켜질 수 있어요. 그땐 새 서버를 만들면 됩니다.</li>
+      <li>빠른 한국어 곡은 발음이 아쉽습니다. 영어 곡과 느린 곡이 낫습니다.</li>
+      <li>첫 곡을 만들 때 모델(약 7.8GB)을 내려받느라 서버를 새로 켤 때마다 몇 분 더 걸려요.</li>
+      <li><b>이용 조건:</b> YuE2 모델은 개인 창작자가 만든 곡을 게시·수익화할 수 있고, 회사의 상업적 사용은 안 됩니다. 곡을 올릴 때 <code>YuE2</code> 또는 <code>#YuE2</code> 표기를 권장해요. 시판 곡을 커버해 올릴 땐 원곡 저작권이 따로 있습니다.</li>
+    </ul>
+  </section>
+
+  <section id="s1">
+    <h2 class="step"><span class="n">1</span>RunPod 가입</h2>
+    <p><a class="cta" href="https://runpod.io?ref=3lyh4lt3" target="_blank" rel="noopener sponsored">추천 링크로 RunPod 가입하기</a></p>
+    <ul>
+      <li><b>Google 계정으로 로그인</b>해서 가입해야 추천이 적용돼요.</li>
+      <li>서버를 쓰려면 먼저 잔액을 충전해야 합니다. RunPod 문서 기준으로 <b>$10 이상 충전</b>하면 가입자와 추천인이 보너스를 받습니다. 비유럽 지역은 $5~$500 무작위인데 대부분 $5 안팎이에요. 조건은 바뀔 수 있으니 콘솔의 <b>Refer &amp; earn</b> 화면에서 확인하세요.</li>
+      <li>결제 정보는 <b>본인이 직접</b> 입력하세요. Claude에게 카드 번호나 비밀번호를 알려 주지 마세요.</li>
+    </ul>
+  </section>
+
+  <section id="s2">
+    <h2 class="step"><span class="n">2</span>방법 A. Claude에게 맡기기</h2>
+    <p>Claude Code 와 Chrome 확장을 쓰면, 서버 켜기부터 결과 받기, 끄기까지 Claude가 내 크롬 화면을 보며 대신 눌러 줍니다. 제가 이 방법으로 했어요. 아래 글을 복사해 Claude Code 에 붙여 넣으세요.</p>
+    <div class="code"><div class="code-bar"><span>Claude Code 에 붙여 넣을 글</span><button class="copy" data-copy="c1" type="button">복사</button></div><pre id="c1">RunPod 에서 YuE2(AI 작곡 모델)로 곡을 만들려고 해. 아래 순서로 진행해 줘.
+
+지켜 줄 것
+- 서버를 켜기 전에 반드시 나한테 비용(RTX 4090 약 $0.90/시간, 한 번에 보통 $0.1~0.4)을 알려 주고 승인을 받아.
+- 비밀번호, 결제 정보, API 키는 입력하지 마. 로그인과 결제는 내가 직접 해.
+- 끝나면 결과를 받아서 크기를 확인한 뒤에만 서버를 Stop Pod 하고, 목록에서 $0.00/hr 로 바뀌었는지 확인해 줘.
+
+순서
+1. 이 가이드 페이지의 "서버 키트" 파일 5개(setup.sh, probe.py, run_batch.py, pack_results.py, run_all.sh)를 내 컴퓨터의 yue2-server 폴더에 저장해 줘. 줄바꿈은 LF 로.
+2. 내가 만들 곡의 요청 파일을 queue/&lt;곡이름&gt;/&lt;조건이름&gt;/request.json 으로 만들어 줘. 형식은 가이드의 "요청 파일" 부분을 따라.
+3. yue2-server 폴더와 queue 폴더를 zip 하나로 묶어 줘.
+4. 크롬에서 https://console.runpod.io/deploy 를 열어 RTX 4090 카드를 고르고(템플릿 PyTorch 2.8.0), 요약에 1x RTX 4090 · 약 $0.90/hr 가 보이는지 확인한 뒤 Deploy Pod.
+5. 서버 상세의 Connect 탭에서 Jupyter Lab 이 Ready 가 되면 콘솔에 있는 링크(토큰 포함)로 열고, zip 을 /workspace 에 올려 줘.
+6. Jupyter 터미널에서 이 한 줄을 실행하고 로그(/workspace/run_all.log)를 짧게 나눠 확인해 줘:
+   cd /workspace &amp;&amp; python -m zipfile -e &lt;zip 이름&gt; . &amp;&amp; sed -i 's/\r$//' yue2-server/*.sh yue2-server/*.py &amp;&amp; (nohup bash yue2-server/run_all.sh &gt; /workspace/run_all.log 2&gt;&amp;1 &amp;)
+7. 끝나면 /workspace/yue2_out_….zip 을 크롬 주소창에서 &lt;Jupyter 주소&gt;/files/workspace/&lt;이름&gt;?download=1 로 열어 받아 줘.
+8. 받은 파일 크기를 서버 쪽 크기와 비교해서 같으면 서버를 정지하고, 결과를 풀어서 곡별 audio.flac 위치를 알려 줘.</pre></div>
+    <p class="dim">Claude는 내가 로그인한 크롬 화면을 직접 조작합니다. 서버를 켜기 전에 비용 승인을 물어보는지, 끝난 뒤 Stop 하는지 지켜보세요. 버튼 위치는 RunPod 화면이 바뀌면 달라질 수 있어요.</p>
+  </section>
+
+  <section id="s3">
+    <h2 class="step"><span class="n">3</span>방법 B. 직접 하기</h2>
+    <ol>
+      <li><b>서버 만들기:</b> <code>console.runpod.io/deploy</code> 에서 <b>RTX 4090</b> 카드를 고릅니다(템플릿 PyTorch 2.8.0 · CUDA 12.8.1 · Ubuntu 24.04). 요약에 <code>1x RTX 4090 · 약 $0.90/hr</code> 가 보이면 Deploy Pod.</li>
+      <li><b>Jupyter 열기:</b> 서버 상세 → Connect 탭 → <code>Port 8888 → Jupyter Lab</code> 이 Ready 가 되면 콘솔의 링크를 누릅니다. 주소만 직접 치면 토큰을 물으니 콘솔 링크(토큰 포함)로 여세요. 이 링크는 남에게 보이지 않게 하세요.</li>
+      <li><b>작업 파일 만들기(내 컴퓨터):</b> 아래 "서버 키트" 5개 파일을 <code>yue2-server</code> 폴더에, 요청 파일을 <code>queue/곡이름/조건이름/request.json</code> 에 저장하고 zip 으로 묶습니다.
+        <div class="code"><div class="code-bar"><span>zip 만들기 (yue2-server 와 queue 가 있는 폴더에서)</span><button class="copy" data-copy="c2" type="button">복사</button></div><pre id="c2">python -c "import zipfile,pathlib; z=zipfile.ZipFile('job.zip','w'); [z.write(p) for d in ('yue2-server','queue') for p in pathlib.Path(d).rglob('*') if p.is_file()]"</pre></div>
+      </li>
+      <li><b>올리기:</b> Jupyter 왼쪽 파일 창의 올리기 버튼으로 <code>job.zip</code> 을 <code>/workspace</code> 에 올립니다.</li>
+      <li><b>실행:</b> Jupyter 런처의 Terminal 을 열고 한 줄을 실행합니다. 윈도우에서 저장한 파일은 줄바꿈이 달라 오류가 나는 일이 있어 <code>sed</code> 로 고쳐 줘요.
+        <div class="code"><div class="code-bar"><span>터미널에 붙여 넣기</span><button class="copy" data-copy="c3" type="button">복사</button></div><pre id="c3">cd /workspace &amp;&amp; python -m zipfile -e job.zip . &amp;&amp; sed -i 's/\r$//' yue2-server/*.sh yue2-server/*.py &amp;&amp; (nohup bash yue2-server/run_all.sh &gt; /workspace/run_all.log 2&gt;&amp;1 &amp;)</pre></div>
+        진행은 <code>tail -f /workspace/run_all.log</code> 로 봅니다. 설치와 모델 내려받기에 몇 분, 곡당 약 1분입니다.
+      </li>
+      <li><b>받기:</b> 끝나면 <code>/workspace/yue2_out_날짜-시각.zip</code> 이 생깁니다. 크롬 주소창에 <code>https://서버ID-8888.proxy.runpod.net/files/workspace/이름.zip?download=1</code> 을 직접 열면 내려받아져요(링크 클릭 말고 주소창 입력).</li>
+      <li><b>끄기:</b> 받은 파일이 열리고 크기가 같은지 확인한 뒤 서버 상세에서 <b>Stop → Stop Pod</b>. 서버 목록에서 요금이 <code>$0.00/hr</code> 로 바뀐 것을 확인하세요.</li>
+    </ol>
+  </section>
+
+  <section id="s4">
+    <h2 class="step"><span class="n">4</span>요청 파일 (곡 주문서)</h2>
+    <p><code>queue/곡이름/조건이름/request.json</code> 한 개가 곡 한 개입니다. 조건 이름만 다르게 여러 개 만들면 한 번에 비교할 수 있어요.</p>
+    <div class="code"><div class="code-bar"><span>request.json 예</span><button class="copy" data-copy="c4" type="button">복사</button></div><pre id="c4">{
+  "style": "female vocal, airy breathy young voice, soft and laid-back, Korean and English lyrics, dreamy lo-fi pop, UK garage 2-step beat, 130 BPM",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Pre-Chorus]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Bridge]\n\n[Chorus]\n\n[Outro]\n",
+  "cot": "full",
+  "seed": 2031,
+  "abc": null,
+  "cfg_scale": null,
+  "id": "mysong-a"
+}</pre></div>
+    <div class="tbl"><table>
+      <thead><tr><th>항목</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td><code>style</code></td><td>분위기, 목소리, 반주를 영어 문장으로. 실존 가수 이름 대신 분위기를 묘사하세요. 목소리 성별 선택 기능은 없어서 문장과 시드로 간접 조절합니다.</td></tr>
+        <tr><td><code>lyrics</code></td><td><code>[Intro] [Verse] [Pre-Chorus] [Chorus] [Interlude] [Bridge] [Outro]</code> 구간 태그. 가사 줄은 비워 두면 모델이 멜로디와 목소리를 직접 씁니다(결과에 <code>score.abc</code> 악보가 같이 나와요).</td></tr>
+        <tr><td><code>cot</code></td><td><code>full</code> 모델이 악보를 직접 씀 · <code>melody</code> 내가 준 악보(<code>abc</code>)를 따름</td></tr>
+        <tr><td><code>seed</code></td><td>같은 설정에 시드만 바꿔 여러 번 만들면 곡이 달라져요. 보통 한 시드만 곡 전체 구성이 나오므로 3~4개를 만들어 고르세요.</td></tr>
+        <tr><td><code>abc</code> <code>cfg_scale</code></td><td>쓰지 않으면 <code>null</code>. <code>cfg_scale</code> 1.2 는 문장 지시를 조금 강하게 따르게 합니다.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>결과</h3>
+    <p>받은 zip 을 풀면 <code>곡이름/조건이름/</code> 안에 <code>audio.flac</code>(들어 볼 소리), <code>score.abc</code>(모델이 쓴 악보), <code>result.json</code>(길이·성공 여부), <code>run.log</code>(진행 기록)가 있어요. 조건별로 들어 보고 마음에 드는 곡을 고르세요.</p>
+  </section>
+
+  <section id="kit">
+    <h2>서버 키트 (파일 5개)</h2>
+    <p>제가 쓴 설치·실행 스크립트입니다. <code>yue2-server</code> 폴더에 같은 이름으로 저장하세요. 모두 서버(Linux)에서만 쓰이고 내 컴퓨터에서는 실행하지 않아요.</p>
+    <details><summary><code>setup.sh</code></summary><div class="code"><div class="code-bar"><span>setup.sh</span><button class="copy" data-copy="c5" type="button">복사</button></div><pre id="c5">#!/usr/bin/env bash
+# YuE2 서버 설치 (RunPod 등 Linux + NVIDIA GPU, 한 번만 실행). 사용: bash yue2-server/setup.sh
+# 설치 명령은 모델 카드(https://huggingface.co/m-a-p/YuE2-3B)와 지난번 서버에서 만난 문제 해결을 그대로 옮겼다.
+set -u
+WORK="${WORK:-/workspace}"
+WHEEL_DIR="$WORK/wheel"
+PIP="python -m pip install --break-system-packages"   # Ubuntu 24.04 템플릿은 이 옵션이 있어야 설치됨
+
+echo "== 0) 환경 확인 =="
+python --version || { echo "python 이 없어요"; exit 1; }
+if command -v nvidia-smi &gt;/dev/null 2&gt;&amp;1; then nvidia-smi --query-gpu=name,memory.total --format=csv,noheader; else echo "⚠ nvidia-smi 가 없어요 — GPU 서버가 맞는지 확인하세요 (24GB NVIDIA GPU 필요)"; fi
+
+if python -c "from yue2 import YuE2Pipeline" &gt;/dev/null 2&gt;&amp;1; then
+  echo "✔ YuE2 가 이미 설치돼 있어요 — 설치를 건너뜁니다."
+  exit 0
+fi
+
+echo "== 1) huggingface-hub 고정 설치 =="
+$PIP huggingface-hub==0.36.2 || { echo "❌ huggingface-hub 설치 실패"; exit 1; }
+
+echo "== 2) yue2_infer wheel 내려받기 =="
+mkdir -p "$WHEEL_DIR"
+python - &lt;&lt;PY || { echo "❌ wheel 내려받기 실패 (인터넷/허깅페이스 접속 확인)"; exit 1; }
+from huggingface_hub import hf_hub_download
+p = hf_hub_download("m-a-p/YuE2-3B", "yue2_infer-0.1.5-py3-none-any.whl", local_dir="$WHEEL_DIR")
+print("받음:", p)
+PY
+
+echo "== 3) yue2_infer 설치 =="
+$PIP "$WHEEL_DIR/yue2_infer-0.1.5-py3-none-any.whl" || { echo "❌ yue2_infer 설치 실패"; exit 1; }
+
+echo "== 4) 알려진 충돌 정리: torchvision/torchaudio 제거 =="
+# 지난번 설치 때 'torchvision::nms does not exist' 오류가 나서 이렇게 해결했다 (YuE2는 둘 다 필요 없음)
+python -m pip uninstall -y --break-system-packages torchvision torchaudio &gt;/dev/null 2&gt;&amp;1 || true
+
+echo "== 5) 동작 확인 =="
+if python -c "from yue2 import YuE2Pipeline; print('YuE2Pipeline 불러오기 OK')"; then
+  echo "✔ 설치 완료. 모델 가중치(약 7.8GB)는 첫 곡을 만들 때 자동으로 내려받아요."
+else
+  echo "❌ import 실패. 위 오류 메시지를 확인하세요 (torchvision 관련이면 4번 줄 명령을 다시 실행)."
+  exit 1
+fi
+</pre></div></details>
+    <details><summary><code>probe.py</code></summary><div class="code"><div class="code-bar"><span>probe.py</span><button class="copy" data-copy="c6" type="button">복사</button></div><pre id="c6">#!/usr/bin/env python3
+"""서버 점검 — 모델을 올리지 않고(몇 초) 환경과 YuE2 호출 규격을 조사해서 probe.json 으로 저장한다.
+
+  python yue2-server/probe.py --out /workspace/yue2-out/probe.json
+
+알려 주는 것: GPU, python/torch/설치된 패키지 버전, YuE2Pipeline 의 from_pretrained·__call__ 인자 목록과 설명.
+→ 이 파일을 받아 보면 run_batch.py 가 YuE2에 넘기는 인자(seed·abc·cfg_scale 등)가 맞는지 바로 확인할 수 있다.
+"""
+import argparse
+import importlib.metadata as md
+import inspect
+import json
+import platform
+import sys
+from pathlib import Path
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
+def version(pkg):
+    try:
+        return md.version(pkg)
+    except Exception:
+        return None
+
+
+def sig(fn):
+    try:
+        return str(inspect.signature(fn))
+    except Exception as e:
+        return f"(읽을 수 없음: {e})"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="/workspace/yue2-out/probe.json")
+    args = ap.parse_args()
+    info = {"python": sys.version.split()[0], "platform": platform.platform(),
+            "packages": {p: version(p) for p in ("yue2-infer", "yue2_infer", "huggingface-hub", "torch", "torchvision", "torchaudio", "transformers", "numpy", "soundfile")}}
+    try:
+        import torch
+        info["cuda_available"] = bool(torch.cuda.is_available())
+        if torch.cuda.is_available():
+            p = torch.cuda.get_device_properties(0)
+            info["gpu"] = {"name": p.name, "total_gb": round(p.total_memory / 1073741824, 1), "bf16": bool(torch.cuda.is_bf16_supported())}
+    except Exception as e:
+        info["torch_error"] = f"{type(e).__name__}: {e}"
+    try:
+        import yue2
+        from yue2 import YuE2Pipeline
+        info["yue2_module"] = getattr(yue2, "__file__", None)
+        info["yue2_version"] = getattr(yue2, "__version__", None)
+        info["from_pretrained"] = sig(YuE2Pipeline.from_pretrained)
+        info["call_signature"] = sig(YuE2Pipeline.__call__)
+        info["call_doc"] = (inspect.getdoc(YuE2Pipeline.__call__) or "")[:2500]
+        info["class_doc"] = (inspect.getdoc(YuE2Pipeline) or "")[:1500]
+        info["public_methods"] = sorted(n for n in dir(YuE2Pipeline) if not n.startswith("_"))
+        want = {"style", "lyrics", "cot", "seed", "abc", "cfg_scale"}
+        params = inspect.signature(YuE2Pipeline.__call__).parameters
+        have = set(params)
+        has_kwargs = any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values())
+        info["run_batch_args_check"] = {"passed_by_run_batch": sorted(want), "missing_in_signature": sorted(want - have), "accepts_var_kwargs": has_kwargs,
+                                        "note": "missing 이 있어도 accepts_var_kwargs 가 true 면 **kwargs 로 받는 것(abc·cot·seed 는 실제 호출로 확인됨, cfg_scale 은 모델 카드 예시에만 있음)"}
+        info["status"] = "ok"
+    except Exception as e:
+        info["status"] = "yue2 를 불러오지 못함"
+        info["error"] = f"{type(e).__name__}: {e}"
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: info[k] for k in info if k not in ("call_doc", "class_doc")}, ensure_ascii=False, indent=2))
+    print(f"\n저장: {args.out}")
+
+
+if __name__ == "__main__":
+    main()
+</pre></div></details>
+    <details><summary><code>run_batch.py</code></summary><div class="code"><div class="code-bar"><span>run_batch.py</span><button class="copy" data-copy="c7" type="button">복사</button></div><pre id="c7">#!/usr/bin/env python3
+"""YuE2 일괄 생성 — queue 폴더의 request.json 들을 차례로 만들어 결과를 out 폴더에 쌓는다.
+
+  python yue2-server/run_batch.py                       # /workspace/queue → /workspace/yue2-out
+  python yue2-server/run_batch.py --only noarr          # 경로에 'noarr' 가 들어간 요청만
+  python yue2-server/run_batch.py --skip-done           # 이미 성공한 요청은 건너뜀 (중간에 끊겼을 때 이어서)
+  python yue2-server/run_batch.py --dry-run             # GPU/YuE2 없이 흐름만 시험(가짜 결과)
+
+입력 구조:  queue/&lt;곡&gt;/&lt;편곡&gt;/request.json  ({style, lyrics, cot, seed, abc, cfg_scale, id})
+출력 구조:  out/&lt;곡&gt;/&lt;편곡&gt;/  audio.flac, score.abc, result.json, plan.json …(YuE2가 저장) + status.json, run.log
+특징
+  - 모델은 한 번만 올려서 모든 곡에 재사용한다 (곡마다 다시 올리는 시간 절약).
+  - 곡 하나가 실패해도(메모리 부족 등) 오류를 기록하고 다음 곡으로 넘어간다.
+  - 끝나면 out/summary.json·summary.txt 에 성공/실패/경고를 정리한다.
+종료 코드: 0 전부 성공 · 2 일부 실패 · 3 YuE2 를 못 불러옴(설치 필요) · 4 요청 없음
+"""
+import argparse
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+
+VALID_COT = ("full", "melody", "off")
+
+# 윈도우 콘솔(cp949)에서도 ✔ ⚠ 같은 기호와 한글이 깨지거나 멈추지 않게 출력을 UTF-8 로 맞춘다
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
+class Tee:
+    """화면과 파일에 같이 쓴다 (YuE2 진행 표시를 곡별 run.log 에 남기기 위해)."""
+
+    def __init__(self, *streams):
+        self.streams = streams
+
+    def write(self, s):
+        for st in self.streams:
+            try:
+                st.write(s)
+                st.flush()
+            except Exception:
+                pass
+        return len(s)
+
+    def flush(self):
+        for st in self.streams:
+            try:
+                st.flush()
+            except Exception:
+                pass
+
+    def isatty(self):
+        return False
+
+
+# ───────────────────────── 가짜 파이프라인 (--dry-run 시험용)
+class FakeSong:
+    def __init__(self, kw):
+        self.kw = kw
+
+    def save(self, path):
+        Path(path).write_bytes(b"fLaC" + b"\0" * 2048)
+
+    def save_artifacts(self, d):
+        d = Path(d)
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "audio.flac").write_bytes(b"fLaC" + b"\0" * 2048)
+        (d / "request.json").write_text(json.dumps({k: v for k, v in self.kw.items()}, ensure_ascii=False, indent=2), encoding="utf-8")
+        if self.kw.get("abc"):
+            (d / "score.abc").write_text(self.kw["abc"], encoding="utf-8")
+        trunc = "TRUNC" in self.kw["style"]
+        (d / "result.json").write_text(json.dumps({"status": "complete", "audio_seconds": 12.3, "sample_rate": 48000,
+                                                   "truncated": {"abc": False, "semantic": trunc}, "timing": {"e2e_seconds": 0.2}}), encoding="utf-8")
+
+
+class FakePipe:
+    def __call__(self, **kw):
+        time.sleep(0.2)
+        if "FAIL" in kw["style"]:
+            raise RuntimeError("모의 실패 (스타일에 FAIL 이 있어서 일부러 실패시킴)")
+        print("[FakeYuE2] 가짜 생성 중 …", flush=True)
+        return FakeSong(kw)
+
+    def close(self):
+        pass
+
+
+def make_pipe(args):
+    if args.dry_run:
+        return FakePipe()
+    try:
+        from yue2 import YuE2Pipeline
+    except ImportError as e:
+        print("❌ YuE2 를 불러올 수 없어요:", e, "\n   먼저 bash yue2-server/setup.sh 를 실행하세요.", file=sys.stderr)
+        sys.exit(3)
+    return YuE2Pipeline.from_pretrained(args.model, device=args.device)
+
+
+# ───────────────────────── 요청 읽기·검증
+def find_jobs(queue: Path, only):
+    jobs = []
+    for req in sorted(queue.rglob("request.json")):
+        rel = req.parent.relative_to(queue)
+        if only and not any(o in rel.as_posix() for o in only):
+            continue
+        jobs.append((rel, req))
+    return jobs
+
+
+def load_request(path: Path):
+    d = json.loads(path.read_text(encoding="utf-8"))
+    for k in ("style", "lyrics"):
+        if not isinstance(d.get(k), str):
+            raise ValueError(f"request.json 에 '{k}' 문자열이 없어요")
+    cot = d.get("cot") or "full"
+    if cot not in VALID_COT:
+        raise ValueError(f"cot 는 {VALID_COT} 중 하나여야 해요 (받은 값: {cot!r})")
+    kw = {"style": d["style"], "lyrics": d["lyrics"], "cot": cot}
+    if d.get("seed") is not None:
+        kw["seed"] = int(d["seed"])
+    if d.get("abc"):
+        kw["abc"] = d["abc"]
+    if d.get("cfg_scale") is not None:
+        kw["cfg_scale"] = float(d["cfg_scale"])
+    return kw
+
+
+def free_gpu():
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
+def gpu_reset_peak():
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats()
+    except Exception:
+        pass
+
+
+def gpu_peak_gb():
+    try:
+        import torch
+        if torch.cuda.is_available():
+            return round(torch.cuda.max_memory_allocated() / 1073741824, 2)
+    except Exception:
+        pass
+    return None
+
+
+# ───────────────────────── 한 곡 만들기
+def run_job(pipe, rel: Path, req: Path, out_root: Path, skip_done: bool):
+    out = out_root / rel
+    status_path = out / "status.json"
+    if skip_done and status_path.exists():
+        try:
+            old = json.loads(status_path.read_text(encoding="utf-8"))
+            if old.get("status") == "ok":
+                old["skipped"] = True
+                return old
+        except Exception:
+            pass
+    out.mkdir(parents=True, exist_ok=True)
+    rec = {"job": rel.as_posix(), "status": "failed", "seconds": 0.0}
+    log = open(out / "run.log", "w", encoding="utf-8")
+    old_out, old_err = sys.stdout, sys.stderr
+    sys.stdout, sys.stderr = Tee(old_out, log), Tee(old_err, log)
+    t0 = time.time()
+    gpu_reset_peak()
+    try:
+        kw = load_request(req)
+        rec["seed"] = kw.get("seed")
+        rec["cot"] = kw["cot"]
+        rec["has_abc"] = "abc" in kw
+        (out / "request.json").write_text(req.read_text(encoding="utf-8"), encoding="utf-8")   # 어떤 요청이었는지 함께 보관
+        song = pipe(**kw)
+        song.save_artifacts(str(out))
+        if not (out / "audio.flac").exists():
+            song.save(str(out / "audio.flac"))
+        result = {}
+        rp = out / "result.json"
+        if rp.exists():
+            result = json.loads(rp.read_text(encoding="utf-8"))
+        warns = []
+        if result.get("status") not in (None, "complete"):
+            warns.append(f"result.status = {result.get('status')}")
+        trunc = result.get("truncated") or {}
+        for k, v in trunc.items():
+            if v:
+                warns.append(f"{k} 가 너무 길어 잘렸어요 (truncated)")
+        rec.update(status="ok", audio_seconds=result.get("audio_seconds"), warnings=warns)
+    except KeyboardInterrupt:
+        rec.update(status="interrupted", error="중단됨")
+        raise
+    except Exception as e:  # 곡 하나의 실패가 전체를 멈추지 않게
+        rec.update(error=f"{type(e).__name__}: {e}", traceback="".join(traceback.format_exc().splitlines(True)[-12:]))
+        print("❌ 실패:", rec["error"], file=sys.stderr)
+    finally:
+        rec["seconds"] = round(time.time() - t0, 1)
+        rec["gpu_peak_gb"] = gpu_peak_gb()
+        sys.stdout, sys.stderr = old_out, old_err
+        log.close()
+        status_path.write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
+        free_gpu()
+    return rec
+
+
+def main():
+    ap = argparse.ArgumentParser(description="YuE2 일괄 생성", formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument("--queue", default="/workspace/queue")
+    ap.add_argument("--out", default="/workspace/yue2-out")
+    ap.add_argument("--only", action="append", help="경로에 이 글자가 들어간 요청만 (여러 번 가능)")
+    ap.add_argument("--skip-done", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help="YuE2 없이 가짜 결과로 흐름만 시험")
+    ap.add_argument("--model", default="m-a-p/YuE2-3B")
+    ap.add_argument("--device", default="cuda")
+    args = ap.parse_args()
+
+    queue, out_root = Path(args.queue), Path(args.out)
+    jobs = find_jobs(queue, args.only)
+    if not jobs:
+        print(f"요청이 없어요: {queue} 아래에 &lt;곡&gt;/&lt;편곡&gt;/request.json 이 필요해요.", file=sys.stderr)
+        sys.exit(4)
+    out_root.mkdir(parents=True, exist_ok=True)
+    print(f"요청 {len(jobs)}개 · 출력 {out_root}" + (" · [dry-run]" if args.dry_run else ""))
+
+    t_load = time.time()
+    pipe = make_pipe(args)
+    load_seconds = round(time.time() - t_load, 1)
+    print(f"모델 준비 {load_seconds:.0f}초")
+
+    results = []
+    t_all = time.time()
+    try:
+        for i, (rel, req) in enumerate(jobs, 1):
+            print(f"\n[{i}/{len(jobs)}] {rel.as_posix()} …", flush=True)
+            rec = run_job(pipe, rel, req, out_root, args.skip_done)
+            results.append(rec)
+            mark = {"ok": "✔", "failed": "✘", "interrupted": "■"}.get(rec["status"], "?")
+            extra = "건너뜀(이미 성공)" if rec.get("skipped") else f"{rec['seconds']}초" + (f" · 오디오 {rec['audio_seconds']:.0f}초" if rec.get("audio_seconds") else "")
+            print(f"{mark} {rel.as_posix()} — {extra}" + ("".join(f"\n   ⚠ {w}" for w in rec.get("warnings", []))))
+            if rec["status"] == "failed":
+                print(f"   원인: {rec.get('error')}")
+    except KeyboardInterrupt:
+        print("\n■ 사용자가 중단했어요. 지금까지의 결과는 저장돼 있어요.")
+    finally:
+        close = getattr(pipe, "close", None)
+        if close:
+            try:
+                close()
+            except Exception:
+                pass
+
+    # 요약은 이번에 돌린 것만이 아니라 out 폴더에 있는 모든 곡의 기록(status.json)에서 모은다
+    # (--only/--skip-done 으로 일부만 다시 돌려도 전체 현황이 유지되도록)
+    all_items = []
+    for sp in sorted(out_root.rglob("status.json")):
+        try:
+            all_items.append(json.loads(sp.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    all_items.sort(key=lambda r: r.get("job", ""))
+    ok = [r for r in all_items if r["status"] == "ok"]
+    bad = [r for r in all_items if r["status"] != "ok"]
+    summary = {"total": len(all_items), "ok": len(ok), "failed": len(bad), "this_run": len(results), "seconds": round(time.time() - t_all, 1), "model_load_seconds": load_seconds, "items": all_items}
+    (out_root / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    lines = [f"전체 {len(all_items)}개 · 성공 {len(ok)} · 실패 {len(bad)} · 이번 실행 {len(results)}개 {summary['seconds']}초 (모델 준비 {load_seconds}초)", ""]
+    for r in all_items:
+        lines.append(f"{'OK  ' if r['status'] == 'ok' else 'FAIL'} {r['job']}  {r.get('seconds', '')}s  GPU최대 {str(r.get('gpu_peak_gb')) + 'GB' if r.get('gpu_peak_gb') is not None else '-'}  seed={r.get('seed')}  " + (r.get("error") or "") + "".join(f"  [경고: {w}]" for w in r.get("warnings", [])))
+    (out_root / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n" + "\n".join(lines))
+    sys.exit(2 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
+</pre></div></details>
+    <details><summary><code>pack_results.py</code></summary><div class="code"><div class="code-bar"><span>pack_results.py</span><button class="copy" data-copy="c8" type="button">복사</button></div><pre id="c8">#!/usr/bin/env python3
+"""결과 묶기 — out 폴더를 zip 하나로 만든다 (여러 파일을 하나로 받는 게 편해서).
+
+  python yue2-server/pack_results.py                    # /workspace/yue2-out → /workspace/yue2_out_날짜-시각.zip
+
+받는 방법(지난번 확인): 크롬 주소창에 Jupyter 주소 + /files/workspace/&lt;zip 이름&gt;?download=1 을 직접 열기.
+※ 서버를 정지하면 데이터가 전부 삭제돼요 — 받은 것을 확인한 뒤에 정지하세요.
+"""
+import argparse
+import os
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+STORED = {".flac", ".npy", ".wav", ".mp3", ".zip"}   # 이미 압축된 파일은 다시 압축하지 않는다 (빠르게)
+for _s in (sys.stdout, sys.stderr):                  # 윈도우 콘솔(cp949)에서도 한글이 깨지지 않게
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
+def main():
+    ap = argparse.ArgumentParser(description="YuE2 결과 묶기")
+    ap.add_argument("--out", default="/workspace/yue2-out")
+    ap.add_argument("--zip", default="")
+    args = ap.parse_args()
+    out = Path(args.out)
+    if not out.is_dir() or not any(out.rglob("*")):
+        print(f"묶을 결과가 없어요: {out}", file=sys.stderr)
+        sys.exit(1)
+    name = args.zip or str(out.parent / time.strftime("yue2_out_%Y%m%d-%H%M%S.zip"))
+    n = 0
+    with zipfile.ZipFile(name, "w") as z:
+        for p in sorted(out.rglob("*")):
+            if p.is_file():
+                z.write(p, p.relative_to(out).as_posix(), compress_type=zipfile.ZIP_STORED if p.suffix.lower() in STORED else zipfile.ZIP_DEFLATED)
+                n += 1
+    size = os.path.getsize(name) / 1048576
+    print(f"묶음: {name}  ({n}개 파일, {size:.1f}MB)")
+    base = Path(name).name
+    pod = os.environ.get("RUNPOD_POD_ID")
+    where = f"https://{pod}-8888.proxy.runpod.net" if pod else "&lt;Jupyter 주소&gt;"
+    print(f"받기: 크롬에서 {where}/files/workspace/{base}?download=1  를 직접 여세요 (Jupyter 루트가 / 라서 /files/workspace/…)")
+
+
+if __name__ == "__main__":
+    main()
+</pre></div></details>
+    <details><summary><code>run_all.sh</code></summary><div class="code"><div class="code-bar"><span>run_all.sh</span><button class="copy" data-copy="c9" type="button">복사</button></div><pre id="c9">#!/usr/bin/env bash
+# 설치 → 일괄 생성 → 결과 묶기를 한 번에. 사용: bash yue2-server/run_all.sh
+# 곡이 일부 실패해도 결과 묶기까지 진행한다 (정지 전에 꼭 결과 zip을 받으세요 — 정지하면 데이터가 삭제됩니다).
+set -u
+cd "$(dirname "$0")/.."
+bash yue2-server/setup.sh || { echo "설치 실패 — 위 메시지를 확인하세요."; exit 1; }
+mkdir -p /workspace/yue2-out
+python yue2-server/probe.py --out /workspace/yue2-out/probe.json   # 환경·호출 규격 점검(몇 초) — 결과 zip에 같이 담긴다
+python yue2-server/run_batch.py "$@"
+code=$?
+python yue2-server/pack_results.py
+echo "run_batch 종료 코드: $code (0=전부 성공, 2=일부 실패, 3=YuE2 없음)"
+exit $code
+</pre></div></details>
+  </section>
+
+  <section id="fix">
+    <h2>막혔을 때</h2>
+    <ul>
+      <li><b>설치 중 다운로드가 멈춤:</b> 터미널에서 <code>pkill -f run_all.sh; pkill -f "pip install"</code> 후 다시 실행하세요. 계속 멈추면 그 서버를 지우고 새 서버로 하세요.</li>
+      <li><b>"Your Pod's GPUs are no longer available":</b> 정지했던 서버를 다시 켜려 할 때 나옵니다. 새 서버를 만드세요.</li>
+      <li><b>곡이 일부만 실패:</b> <code>run.log</code> 에 원인이 있어요. 그 조건만 다시 돌리려면 <code>bash yue2-server/run_all.sh --only 조건이름</code>.</li>
+      <li><b>메모리 부족:</b> 24GB GPU(4090 등)가 필요합니다. 더 작은 GPU는 안 돼요.</li>
+    </ul>
+  </section>
+
+  <footer>이 가이드는 제가 2026년 11월에 실제로 RunPod RTX 4090 에서 YuE2 로 곡을 여러 개 만든 과정을 정리한 것입니다. 화면과 요금, 보너스 조건은 바뀔 수 있습니다. 음악 생성 모델 YuE2 의 이용 조건은 모델 공식 페이지를 확인하세요.</footer>
+</main>
+
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const pre = document.getElementById(b.dataset.copy); const text = pre.textContent;
+  const done = () => { const old = b.textContent; b.textContent = '복사됨'; setTimeout(() => { b.textContent = old; }, 1500); };
+  try { await navigator.clipboard.writeText(text); done(); }
+  catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨 — Ctrl+C'; setTimeout(() => { b.textContent = '복사'; }, 2500); }
+});
+</script>

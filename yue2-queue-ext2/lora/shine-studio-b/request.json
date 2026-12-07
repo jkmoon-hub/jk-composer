@@ -1,0 +1,22 @@
+{
+  "style": "Korean and English, K-pop dance pop, fourth generation girl group pop, confident bright female group vocals with stacked harmonies and a sharp rhythmic female rap voice, punchy 808 bass, crisp trap hi-hats, snappy claps, bright synth hooks, glossy modern production, energetic bouncy mood, catchy chant chorus, dramatic build-up, 124 BPM",
+  "lyrics": "[Intro]\nHey turn it up\n빛나 빛나 빛나\n\n[Verse 1]\n눈부신 조명 아래로\n모두의 시선 내게로\n어제의 나는 지워 줘\n오늘은 새로운 나야\nStep by step 내 길을 가\n누가 뭐래도 난 달려\nWatch me shine like a star\n멈추지 않아 more and more\n\n[Pre-Chorus]\n심장이 뛰어 빨라져\n숨을 참아 곧 터질 거야\n하나 둘 셋 ready go\n\n[Chorus]\n빛나 빛나 빛나\n날 봐 날 봐 날 봐\n멈출 수 없는 나\nShine shine 빛나 빛나\n빛나 빛나 빛나\n더 높이 높이 날아\n이 무대는 내 거야\nShine shine 빛나 빛나\n\n[Verse 2]\n거울 속에 비친 나\n망설임 없는 걸음\n느껴 봐 이 energy\nFollow me 지금부터야\nI don't care what they say\n내 맘대로 춤을 춰\nTurn it up 더 크게\n모두 다 날 따라 와\n\n[Pre-Chorus]\n심장이 뛰어 빨라져\n숨을 참아 곧 터질 거야\n하나 둘 셋 ready go\n\n[Chorus]\n빛나 빛나 빛나\n날 봐 날 봐 날 봐\n멈출 수 없는 나\nShine shine 빛나 빛나\n빛나 빛나 빛나\n더 높이 높이 날아\n이 무대는 내 거야\nShine shine 빛나 빛나\n\n[Bridge]\n가끔은 두려웠던 밤\n혼자서 울던 그 시간\nBut now I know 난 혼자가 아냐\n이제는 함께 날아가자\n\n[Chorus]\n빛나 빛나 빛나\n날 봐 날 봐 날 봐\n멈출 수 없는 나\nShine shine 빛나 빛나\n빛나 빛나 빛나\n더 높이 높이 날아\n이 무대는 내 거야\nShine shine 빛나 빛나\n\n[Outro]\n빛나 빛나 빛나\nShine shine 빛나\n",
+  "cot": "full",
+  "seed": 831002,
+  "abc": null,
+  "cfg_scale": null,
+  "adapters": [
+    {
+      "id": "yue2-slider-kpop",
+      "scales": {
+        "ar": 0.6
+      }
+    }
+  ],
+  "harmony": {
+    "follow_lyrics": true,
+    "strength": 6,
+    "section_strength": 6
+  },
+  "id": "shine-studio-b"
+}

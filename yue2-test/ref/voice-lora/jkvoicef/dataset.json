@@ -1,0 +1,187 @@
+{
+ "trigger": "jkvoicef",
+ "songs": [
+  {
+   "stem": "jkvoicef-01",
+   "source": "노래1.mp3",
+   "lyrics_source": "노래1.txt",
+   "bpm": 96,
+   "language": "Korean",
+   "sections": [
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Chorus",
+    "Outro"
+   ],
+   "seconds": 228.3
+  },
+  {
+   "stem": "jkvoicef-02",
+   "source": "노래2.mp3",
+   "lyrics_source": "노래2.txt",
+   "bpm": 129,
+   "language": "Korean",
+   "sections": [
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Chorus",
+    "Outro"
+   ],
+   "seconds": 205.0
+  },
+  {
+   "stem": "jkvoicef-03",
+   "source": "노래3.mp3",
+   "lyrics_source": "노래3.txt",
+   "bpm": 108,
+   "language": "Korean and English",
+   "sections": [
+    "Verse 1",
+    "Pre-Chorus",
+    "Chorus",
+    "Verse 2",
+    "Pre-Chorus",
+    "Chorus",
+    "Bridge",
+    "Chorus"
+   ],
+   "seconds": 234.2
+  },
+  {
+   "stem": "jkvoicef-04",
+   "source": "노래4.mp3",
+   "lyrics_source": "노래4.txt",
+   "bpm": 152,
+   "language": "Korean and English",
+   "sections": [
+    "Chorus",
+    "Verse 1",
+    "Pre-Chorus",
+    "Chorus",
+    "Verse 2",
+    "Pre-Chorus",
+    "Chorus",
+    "Bridge",
+    "Chorus"
+   ],
+   "seconds": 152.6
+  },
+  {
+   "stem": "jkvoicef-05",
+   "source": "노래5.mp3",
+   "lyrics_source": "노래5.txt",
+   "bpm": 92,
+   "language": "Korean and English",
+   "sections": [
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Chorus",
+    "Chorus",
+    "Bridge",
+    "Outro"
+   ],
+   "seconds": 242.8
+  },
+  {
+   "stem": "jkvoicef-06",
+   "source": "노래6.mp3",
+   "lyrics_source": "노래6.txt",
+   "bpm": 108,
+   "language": "Korean and English",
+   "sections": [
+    "Verse 1",
+    "Pre-Chorus",
+    "Chorus",
+    "Verse 2",
+    "Pre-Chorus",
+    "Chorus",
+    "Bridge",
+    "Chorus"
+   ],
+   "seconds": 214.5
+  },
+  {
+   "stem": "jkvoicef-07",
+   "source": "노래7.mp3",
+   "lyrics_source": "노래7.txt",
+   "bpm": 103,
+   "language": "Korean and English",
+   "sections": [
+    "Verse 1",
+    "Pre-Chorus",
+    "Chorus",
+    "Pre-Chorus",
+    "Chorus",
+    "Bridge",
+    "Chorus"
+   ],
+   "seconds": 268.6
+  },
+  {
+   "stem": "jkvoicef-08",
+   "source": "노래8.mp3",
+   "lyrics_source": "노래8.txt",
+   "bpm": 129,
+   "language": "Korean",
+   "sections": [
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Chorus",
+    "Bridge",
+    "Chorus"
+   ],
+   "seconds": 293.7
+  },
+  {
+   "stem": "jkvoicef-09",
+   "source": "노래9.mp3",
+   "lyrics_source": "노래9.txt",
+   "bpm": 152,
+   "language": "Korean and English",
+   "sections": [
+    "Chorus",
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Outro"
+   ],
+   "seconds": 296.3
+  },
+  {
+   "stem": "jkvoicef-10",
+   "source": "노래10.mp3",
+   "lyrics_source": "노래10.txt",
+   "bpm": 123,
+   "language": "Korean and English",
+   "sections": [
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Chorus",
+    "Bridge",
+    "Chorus"
+   ],
+   "seconds": 240.2
+  },
+  {
+   "stem": "jkvoicef-11",
+   "source": "노래11.mp3",
+   "lyrics_source": "노래11.txt",
+   "bpm": 136,
+   "language": "Korean",
+   "sections": [
+    "Verse 1",
+    "Chorus",
+    "Verse 2",
+    "Chorus",
+    "Verse 3",
+    "Outro"
+   ],
+   "seconds": 365.3
+  }
+ ]
+}

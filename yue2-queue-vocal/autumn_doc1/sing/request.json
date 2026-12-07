@@ -1,0 +1,9 @@
+{
+  "style": "female vocal, clear gentle voice, Korean lyrics, pop ballad, warm and hopeful autumn mood, electric piano lead melody, acoustic piano, music box, acoustic guitar, clean electric guitar, strings, warm synth pad, choir pads, cello, violin, fingerstyle bass, drums, slow tempo",
+  "lyrics": "[Intro]\n\n[Verse]\n이른 아침 파람결\n설레는 향 스며드러\n\n[Verse]\n마미 먼저 아란나 봐\n물든 거리 싸르르\n\n[Pre-Chorus]\n노가드는 하늘 위로\n번져가는 이 느낌\n\n[Chorus]\n카을 푸메 안겨 들어\n투근거려 내 마음\n온 세상이 날 반겨 줘\n카으라 아나줘\n\n[Chorus]\n하늘 아래 마주 포며\n미소 치어 설레임\n한 거름 더 타가갈래\n너에게 안길게\n\n[Outro]\n가을아\n",
+  "cot": "melody",
+  "seed": 2026,
+  "abc": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=84\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"F\"z32|\nV: Ins\ne8g4e4d16|a8g4e4c16|\n% verse\nV: Vocal\n\"C\"z4G8E4G12A4|\"Em7\"B12A4G16|\"F\"z4A8G4F8A8|\"G\"B12d4e8d8|\nV: Ins\nz32|z32|z32|z32|\n% verse\nV: Vocal\n\"C\"e8d4c4e16|\"Am7\"z4c8B4A8c8|\"Dm7\"A12c4d12c4|\"G7\"d12z4B8G8|\nV: Ins\nz32|z32|z32|z32|\n% pre-chorus\nV: Vocal\n\"Am7\"c8e8e12d4|\"E7\"B8d8d12B4|\"Dm7\"A8c8d12e4|\"G7\"d12e4d12z4|\nV: Ins\nz32|z32|z32|z32|\n% chorus\nV: Vocal\n\"F\"c12c4e8d8|\"G\"B12d4g12e4|\"Em7\"e12d4B8d8|\"Am7\"c12B4A16|\nV: Ins\nz32|z32|z32|z32|\nV: Vocal\n\"Dm7\"A12c4d12f4|\"G7\"f12e4d8B8|\"C\"e12g4e16|\"F\"c12A4\"G7\"d16|\nV: Ins\nz32|z32|z32|z32|\n% chorus\nV: Vocal\n\"F\"c12c4e8g8|\"G\"B12d4g12e4|\"Em7\"g12e4d8B8|\"Am7\"e12d4c16|\nV: Ins\nz32|z32|z32|z32|\nV: Vocal\n\"Dm7\"d12f4a12f4|\"G7\"f12e4d8B8|\"C\"g12e4c16|\"F\"A12c4\"Fm\"_A16|\nV: Ins\nz32|z32|z32|z32|\n% outro\nV: Vocal\n\"C\"e16d16|\"C\"c31z|\nV: Ins\nz32|z32|\n",
+  "cfg_scale": null,
+  "id": "autumn_doc1-sing"
+}

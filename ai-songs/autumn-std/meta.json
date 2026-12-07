@@ -1,0 +1,12 @@
+{
+  "id": "autumn-std",
+  "title": "가을 품에 안기듯",
+  "subtitle": "AI 작곡 · 표준 표기",
+  "audio": "yue2-out/autumn_doc1/std/audio.flac",
+  "audioBytes": 17100610,
+  "audioSeconds": 90,
+  "bpm": 84,
+  "key": "C",
+  "lines": 15,
+  "alignTop1": 0.962
+}

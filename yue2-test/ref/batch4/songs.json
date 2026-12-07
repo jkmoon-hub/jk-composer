@@ -1,0 +1,253 @@
+{
+  "format": "yue2-studio-songs/1",
+  "exportedAt": "2026-11-10T13:11:56.433Z",
+  "songs": [
+    {
+      "abc": "",
+      "format": "yue2-studio-song/1",
+      "idea": "",
+      "lyrics": "[Intro]\nWake up from the dream\n누군가 날 불러\n\n[Verse 1]\n천 년의 침묵 아래 묻힌 이름\n얼어붙은 심장 위로 금이 가\nThrough the ashes I can see the light\n희미한 빛 하나가 날 깨워\n사슬은 녹슬고 벽은 무너져\nFeel the fire burning in my veins\n\n[Pre-Chorus]\n심장이 울려 와\n대지가 흔들려\nOpen your eyes\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Verse 2]\n꿈속에서 들려오던 그 목소리\n이제야 알겠어 그건 나였어\nEvery scar I carry turns into a blade\n흩어진 별들을 다시 모아\n무릎 꿇던 날들은 끝났어\nThe crownless king returns tonight\n\n[Pre-Chorus]\n심장이 울려 와\n대지가 흔들려\nOpen your eyes\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Bridge]\n부서진 날개로도\nI will learn to fly\n모든 별이 지는 밤\n나 홀로 빛나리라\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Outro]\n깨어나 깨어나\nNow I'm wide awake\n",
+      "name": "awake",
+      "preset": "boy",
+      "requests": {
+        "runpod": {
+          "abc": null,
+          "cfg_scale": null,
+          "cot": "full",
+          "id": "awake-a",
+          "lyrics": "[Intro]\nWake up from the dream\n누군가 날 불러\n\n[Verse 1]\n천 년의 침묵 아래 묻힌 이름\n얼어붙은 심장 위로 금이 가\nThrough the ashes I can see the light\n희미한 빛 하나가 날 깨워\n사슬은 녹슬고 벽은 무너져\nFeel the fire burning in my veins\n\n[Pre-Chorus]\n심장이 울려 와\n대지가 흔들려\nOpen your eyes\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Verse 2]\n꿈속에서 들려오던 그 목소리\n이제야 알겠어 그건 나였어\nEvery scar I carry turns into a blade\n흩어진 별들을 다시 모아\n무릎 꿇던 날들은 끝났어\nThe crownless king returns tonight\n\n[Pre-Chorus]\n심장이 울려 와\n대지가 흔들려\nOpen your eyes\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Bridge]\n부서진 날개로도\nI will learn to fly\n모든 별이 지는 밤\n나 홀로 빛나리라\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Outro]\n깨어나 깨어나\nNow I'm wide awake\n",
+          "seed": 831001,
+          "style": "Korean and English, epic K-pop EDM performance track, cinematic hardstyle fused with orchestral pop, powerful male group vocals with soaring tenor belts and a low aggressive rap voice, heavy distorted hardstyle kicks, sweeping orchestral strings, choir, gritty synth stabs, build and drop, dark heroic fantasy mood, anthemic melody, 128 BPM"
+        },
+        "studio": {
+          "adapters": [
+            {
+              "id": "yue2-slider-kpop",
+              "scales": {
+                "ar": 0.6
+              }
+            }
+          ],
+          "cot": "full",
+          "harmony": {
+            "follow_lyrics": true,
+            "outside_bonus": 2,
+            "section_strength": 6,
+            "strength": 6
+          },
+          "lyrics": "[Intro]\nWake up from the dream\n누군가 날 불러\n\n[Verse 1]\n천 년의 침묵 아래 묻힌 이름\n얼어붙은 심장 위로 금이 가\nThrough the ashes I can see the light\n희미한 빛 하나가 날 깨워\n사슬은 녹슬고 벽은 무너져\nFeel the fire burning in my veins\n\n[Pre-Chorus]\n심장이 울려 와\n대지가 흔들려\nOpen your eyes\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Verse 2]\n꿈속에서 들려오던 그 목소리\n이제야 알겠어 그건 나였어\nEvery scar I carry turns into a blade\n흩어진 별들을 다시 모아\n무릎 꿇던 날들은 끝났어\nThe crownless king returns tonight\n\n[Pre-Chorus]\n심장이 울려 와\n대지가 흔들려\nOpen your eyes\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Bridge]\n부서진 날개로도\nI will learn to fly\n모든 별이 지는 밤\n나 홀로 빛나리라\n\n[Chorus]\n깨어나 깨어나\nRise up from the dark\n깨어나 깨어나\n운명을 부숴 버려\n타올라 타올라\nSet the sky on fire\n깨어나 깨어나\nNow the world is mine\n\n[Outro]\n깨어나 깨어나\nNow I'm wide awake\n",
+          "seed": 831001,
+          "style": "Korean and English, epic K-pop EDM performance track, cinematic hardstyle fused with orchestral pop, powerful male group vocals with soaring tenor belts and a low aggressive rap voice, heavy distorted hardstyle kicks, sweeping orchestral strings, choir, gritty synth stabs, build and drop, dark heroic fantasy mood, anthemic melody, 128 BPM",
+          "title": "Awake"
+        }
+      },
+      "settings": {
+        "abc_continue": false,
+        "cfg_scale": null,
+        "cot": "full",
+        "duration_seconds": null,
+        "harmony": {
+          "follow_lyrics": true,
+          "on": true,
+          "outside_bonus": 2,
+          "section_strength": 6,
+          "strength": 6
+        },
+        "lora": {
+          "ar": 0.6,
+          "id": "yue2-slider-kpop",
+          "on": true
+        },
+        "output_format": "flac",
+        "seed": 831001,
+        "solver": "midpoint",
+        "transpose": 0,
+        "variants": 4
+      },
+      "style": "Korean and English, epic K-pop EDM performance track, cinematic hardstyle fused with orchestral pop, powerful male group vocals with soaring tenor belts and a low aggressive rap voice, heavy distorted hardstyle kicks, sweeping orchestral strings, choir, gritty synth stabs, build and drop, dark heroic fantasy mood, anthemic melody, 128 BPM",
+      "title": "Awake",
+      "updatedAt": "2026-11-10T13:11:43.390Z"
+    },
+    {
+      "abc": "",
+      "format": "yue2-studio-song/1",
+      "idea": "금요일 밤 퇴근길\n한 주를 버틴 직장인의 해방감을 경쾌하게 그린 곡이에요. 디스코 비트에 신나는 후렴으로 공감형 시티팝이 돼요.",
+      "lyrics": "[Intro]\n물든 하늘 아래로\n\n[Verse 1]\n창가에 기대선 오후가\n천천히 주황빛 번져 가\n닫힌 노트 위에는\n한 주의 숨이 고여\n유리문 밀고 나서면\n바람이 이름을 불러\n\n[Pre-Chorus]\n도시의 불빛들이\n하나 둘 깨어나\n나를 데려가\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Verse 2]\n차창에 비친 얼굴이\n조금은 낯설고 반가워\n식어 버린 커피와\n접어 둔 한숨 사이\n잊고 지낸 노래 하나\n입술 끝에 맴돌아\n\n[Pre-Chorus]\n도시의 불빛들이\n하나 둘 깨어나\n나를 데려가\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Bridge]\n월요일은 아직 먼 섬\n지금은 이 밤의 한가운데\n수고한 나를 안아 주는\n별빛 하나면 충분해\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Outro]\n흘러가 흘러가\n이 밤의 끝까지\n",
+      "name": "friday-dusk",
+      "preset": "citypop",
+      "requests": {
+        "runpod": {
+          "abc": null,
+          "cfg_scale": null,
+          "cot": "full",
+          "id": "friday-dusk-a",
+          "lyrics": "[Intro]\n물든 하늘 아래로\n\n[Verse 1]\n창가에 기대선 오후가\n천천히 주황빛 번져 가\n닫힌 노트 위에는\n한 주의 숨이 고여\n유리문 밀고 나서면\n바람이 이름을 불러\n\n[Pre-Chorus]\n도시의 불빛들이\n하나 둘 깨어나\n나를 데려가\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Verse 2]\n차창에 비친 얼굴이\n조금은 낯설고 반가워\n식어 버린 커피와\n접어 둔 한숨 사이\n잊고 지낸 노래 하나\n입술 끝에 맴돌아\n\n[Pre-Chorus]\n도시의 불빛들이\n하나 둘 깨어나\n나를 데려가\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Bridge]\n월요일은 아직 먼 섬\n지금은 이 밤의 한가운데\n수고한 나를 안아 주는\n별빛 하나면 충분해\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Outro]\n흘러가 흘러가\n이 밤의 끝까지\n",
+          "seed": 831001,
+          "style": "Korean, retro city pop, eighties disco funk K-pop, breezy warm female vocal with smooth relaxed delivery and airy backing harmonies, funky slap electric bass, shimmering electric piano, crisp disco drums, bright brass stabs, clean guitar cutting, dreamy sunset nostalgic mood, flowing lyrical melody, 108 BPM"
+        },
+        "studio": {
+          "cot": "full",
+          "harmony": {
+            "follow_lyrics": true,
+            "outside_bonus": 3,
+            "section_strength": 6,
+            "strength": 8
+          },
+          "lyrics": "[Intro]\n물든 하늘 아래로\n\n[Verse 1]\n창가에 기대선 오후가\n천천히 주황빛 번져 가\n닫힌 노트 위에는\n한 주의 숨이 고여\n유리문 밀고 나서면\n바람이 이름을 불러\n\n[Pre-Chorus]\n도시의 불빛들이\n하나 둘 깨어나\n나를 데려가\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Verse 2]\n차창에 비친 얼굴이\n조금은 낯설고 반가워\n식어 버린 커피와\n접어 둔 한숨 사이\n잊고 지낸 노래 하나\n입술 끝에 맴돌아\n\n[Pre-Chorus]\n도시의 불빛들이\n하나 둘 깨어나\n나를 데려가\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Bridge]\n월요일은 아직 먼 섬\n지금은 이 밤의 한가운데\n수고한 나를 안아 주는\n별빛 하나면 충분해\n\n[Chorus]\n흘러가 흘러가\n노을빛 강물처럼\n어제의 무게는\n바람에 실어 보내\n흘러가 흘러가\n네온의 파도 위로\n오늘 밤 나는\n가벼운 깃털이 돼\n\n[Outro]\n흘러가 흘러가\n이 밤의 끝까지\n",
+          "seed": 831001,
+          "style": "Korean, retro city pop, eighties disco funk K-pop, breezy warm female vocal with smooth relaxed delivery and airy backing harmonies, funky slap electric bass, shimmering electric piano, crisp disco drums, bright brass stabs, clean guitar cutting, dreamy sunset nostalgic mood, flowing lyrical melody, 108 BPM",
+          "title": "Friday Dusk"
+        }
+      },
+      "settings": {
+        "abc_continue": false,
+        "cfg_scale": null,
+        "cot": "full",
+        "duration_seconds": null,
+        "harmony": {
+          "follow_lyrics": true,
+          "on": true,
+          "outside_bonus": 3,
+          "section_strength": 6,
+          "strength": 8
+        },
+        "lora": {
+          "ar": 0.5,
+          "id": "yue2-slider-kpop",
+          "on": false
+        },
+        "output_format": "flac",
+        "seed": 831001,
+        "solver": "midpoint",
+        "transpose": 0,
+        "variants": 4
+      },
+      "style": "Korean, retro city pop, eighties disco funk K-pop, breezy warm female vocal with smooth relaxed delivery and airy backing harmonies, funky slap electric bass, shimmering electric piano, crisp disco drums, bright brass stabs, clean guitar cutting, dreamy sunset nostalgic mood, flowing lyrical melody, 108 BPM",
+      "title": "Friday Dusk",
+      "updatedAt": "2026-11-10T13:04:40.047Z"
+    },
+    {
+      "abc": "",
+      "format": "yue2-studio-song/1",
+      "idea": "독 (Poison)\n달콤해 보이지만 치명적인 매력을 독에 비유한 곡이에요. 몽환적인 신스와 속삭이는 보컬로 시작해서 비트 드롭에서 확 터지는 다크 트랩 느낌이에요.",
+      "lyrics": "[Intro]\n쉿 가까이 와 봐\n달콤한 비밀이야\n\n[Verse 1]\n붉은 입술 위에 미소 하나\n한 번 보면 절대 못 빠져나가\n꿀처럼 녹아내린 너의 눈빛\n이미 늦었어 넌 내 손 안에\n겉은 달콤 속은 치명적\n알면서도 넌 또 다가와\n조심해 한 모금이면 끝\n천천히 퍼져 가는 나야\n\n[Pre-Chorus]\n숨이 막혀 와도\n눈을 뗄 수 없지\n이제 삼켜 봐\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Verse 2]\n경고는 했어 분명히 나\n가시 돋친 장미 같은 나\n다가올수록 더 깊어져\n빠져들수록 더 달콤해\n웃는 얼굴 뒤에 숨긴 칼\n네 심장을 노려 천천히\n\n[Pre-Chorus]\n숨이 막혀 와도\n눈을 뗄 수 없지\n이제 삼켜 봐\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Bridge]\n아프니 그래도 좋니\n멈추지 못하는 너\n마지막 한 방울까지\n전부 다 마셔 줘\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Outro]\n쉿 이제 잠들어\n달콤한 꿈속으로\n",
+      "name": "poison",
+      "preset": "crush",
+      "requests": {
+        "runpod": {
+          "abc": null,
+          "cfg_scale": null,
+          "cot": "full",
+          "id": "poison-a",
+          "lyrics": "[Intro]\n쉿 가까이 와 봐\n달콤한 비밀이야\n\n[Verse 1]\n붉은 입술 위에 미소 하나\n한 번 보면 절대 못 빠져나가\n꿀처럼 녹아내린 너의 눈빛\n이미 늦었어 넌 내 손 안에\n겉은 달콤 속은 치명적\n알면서도 넌 또 다가와\n조심해 한 모금이면 끝\n천천히 퍼져 가는 나야\n\n[Pre-Chorus]\n숨이 막혀 와도\n눈을 뗄 수 없지\n이제 삼켜 봐\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Verse 2]\n경고는 했어 분명히 나\n가시 돋친 장미 같은 나\n다가올수록 더 깊어져\n빠져들수록 더 달콤해\n웃는 얼굴 뒤에 숨긴 칼\n네 심장을 노려 천천히\n\n[Pre-Chorus]\n숨이 막혀 와도\n눈을 뗄 수 없지\n이제 삼켜 봐\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Bridge]\n아프니 그래도 좋니\n멈추지 못하는 너\n마지막 한 방울까지\n전부 다 마셔 줘\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Outro]\n쉿 이제 잠들어\n달콤한 꿈속으로\n",
+          "seed": 831001,
+          "style": "Korean, dark trap K-pop, girl crush trap pop, cool low female rap with breathy whispered verses and a seductive sung hook, deep 808 sub bass, sparse rattling hi-hats, dreamy hazy synth pads, minimal eerie piano loop, hard beat drop, dark seductive swagger, hypnotic haunting melody, 140 BPM"
+        },
+        "studio": {
+          "adapters": [
+            {
+              "id": "yue2-slider-kpop",
+              "scales": {
+                "ar": 0.5
+              }
+            }
+          ],
+          "cot": "full",
+          "harmony": {
+            "follow_lyrics": true,
+            "section_strength": 4,
+            "strength": 6
+          },
+          "lyrics": "[Intro]\n쉿 가까이 와 봐\n달콤한 비밀이야\n\n[Verse 1]\n붉은 입술 위에 미소 하나\n한 번 보면 절대 못 빠져나가\n꿀처럼 녹아내린 너의 눈빛\n이미 늦었어 넌 내 손 안에\n겉은 달콤 속은 치명적\n알면서도 넌 또 다가와\n조심해 한 모금이면 끝\n천천히 퍼져 가는 나야\n\n[Pre-Chorus]\n숨이 막혀 와도\n눈을 뗄 수 없지\n이제 삼켜 봐\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Verse 2]\n경고는 했어 분명히 나\n가시 돋친 장미 같은 나\n다가올수록 더 깊어져\n빠져들수록 더 달콤해\n웃는 얼굴 뒤에 숨긴 칼\n네 심장을 노려 천천히\n\n[Pre-Chorus]\n숨이 막혀 와도\n눈을 뗄 수 없지\n이제 삼켜 봐\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Bridge]\n아프니 그래도 좋니\n멈추지 못하는 너\n마지막 한 방울까지\n전부 다 마셔 줘\n\n[Chorus]\n달콤해 달콤해\n독처럼 퍼져 가\n달콤해 달콤해\n넌 벗어날 수 없어\n한 모금 두 모금\n온몸에 번져 가\n달콤해 달콤해\n난 너의 독이야\n\n[Outro]\n쉿 이제 잠들어\n달콤한 꿈속으로\n",
+          "seed": 831001,
+          "style": "Korean, dark trap K-pop, girl crush trap pop, cool low female rap with breathy whispered verses and a seductive sung hook, deep 808 sub bass, sparse rattling hi-hats, dreamy hazy synth pads, minimal eerie piano loop, hard beat drop, dark seductive swagger, hypnotic haunting melody, 140 BPM",
+          "title": "Poison"
+        }
+      },
+      "settings": {
+        "abc_continue": false,
+        "cfg_scale": null,
+        "cot": "full",
+        "duration_seconds": null,
+        "harmony": {
+          "follow_lyrics": true,
+          "on": true,
+          "outside_bonus": 0,
+          "section_strength": 4,
+          "strength": 6
+        },
+        "lora": {
+          "ar": 0.5,
+          "id": "yue2-slider-kpop",
+          "on": true
+        },
+        "output_format": "flac",
+        "seed": 831001,
+        "solver": "midpoint",
+        "transpose": 0,
+        "variants": 4
+      },
+      "style": "Korean, dark trap K-pop, girl crush trap pop, cool low female rap with breathy whispered verses and a seductive sung hook, deep 808 sub bass, sparse rattling hi-hats, dreamy hazy synth pads, minimal eerie piano loop, hard beat drop, dark seductive swagger, hypnotic haunting melody, 140 BPM",
+      "title": "Poison",
+      "updatedAt": "2026-11-10T12:59:13.964Z"
+    },
+    {
+      "abc": "",
+      "format": "yue2-studio-song/1",
+      "idea": "겨울 첫눈 이별\n첫눈 오는 날 하자던 약속을 혼자 지키러 나가는 이야기예요. 피아노로 조용히 시작해서 후렴에 스트링이 들어오는 정통 발라드 구성이 잘 어울려요.",
+      "lyrics": "[Intro]\n\n[Verse 1]\n하얀 눈이 내려와\n창밖이 온통 하얘\n너와 했던 그 약속\n아직 기억하니\n첫눈 오는 그날에\n그 길에서 만나자고\n\n[Pre-Chorus]\n목도리를 두르고\n혼자 그 길을 걸어\n혹시 네가 올까 봐\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Verse 2]\n따뜻했던 네 손이\n아직 생생한데\n웃으며 말하던 너\n이젠 없는 거리\n발자국 하나 둘\n눈 위에 남겨져\n\n[Pre-Chorus]\n목도리를 두르고\n혼자 그 길을 걸어\n혹시 네가 올까 봐\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Bridge]\n알아 너는 오지 않아\n그래도 난 여기 서서\n약속을 지키고 싶어\n마지막 우리의 겨울\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Outro]\n첫눈아 첫눈아\n안녕 내 사랑아\n",
+      "name": "first-snow-promise",
+      "preset": "ballad",
+      "requests": {
+        "runpod": {
+          "abc": null,
+          "cfg_scale": null,
+          "cot": "full",
+          "id": "first-snow-promise-a",
+          "lyrics": "[Intro]\n\n[Verse 1]\n하얀 눈이 내려와\n창밖이 온통 하얘\n너와 했던 그 약속\n아직 기억하니\n첫눈 오는 그날에\n그 길에서 만나자고\n\n[Pre-Chorus]\n목도리를 두르고\n혼자 그 길을 걸어\n혹시 네가 올까 봐\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Verse 2]\n따뜻했던 네 손이\n아직 생생한데\n웃으며 말하던 너\n이젠 없는 거리\n발자국 하나 둘\n눈 위에 남겨져\n\n[Pre-Chorus]\n목도리를 두르고\n혼자 그 길을 걸어\n혹시 네가 올까 봐\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Bridge]\n알아 너는 오지 않아\n그래도 난 여기 서서\n약속을 지키고 싶어\n마지막 우리의 겨울\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Outro]\n첫눈아 첫눈아\n안녕 내 사랑아\n",
+          "seed": 831001,
+          "style": "Korean, emotional K-pop ballad, piano ballad, soft tender male vocal with breathy delivery and soaring emotional falsetto, gentle grand piano intro, warm lush strings entering on the chorus, soft brushed drums building to a powerful final chorus, wintry nostalgic heartfelt mood, longing lyrical melody, 72 BPM"
+        },
+        "studio": {
+          "cot": "full",
+          "harmony": {
+            "follow_lyrics": true,
+            "outside_bonus": 2,
+            "section_strength": 6,
+            "strength": 4
+          },
+          "lyrics": "[Intro]\n\n[Verse 1]\n하얀 눈이 내려와\n창밖이 온통 하얘\n너와 했던 그 약속\n아직 기억하니\n첫눈 오는 그날에\n그 길에서 만나자고\n\n[Pre-Chorus]\n목도리를 두르고\n혼자 그 길을 걸어\n혹시 네가 올까 봐\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Verse 2]\n따뜻했던 네 손이\n아직 생생한데\n웃으며 말하던 너\n이젠 없는 거리\n발자국 하나 둘\n눈 위에 남겨져\n\n[Pre-Chorus]\n목도리를 두르고\n혼자 그 길을 걸어\n혹시 네가 올까 봐\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Bridge]\n알아 너는 오지 않아\n그래도 난 여기 서서\n약속을 지키고 싶어\n마지막 우리의 겨울\n\n[Chorus]\n첫눈아 첫눈아\n그 사람 데려와 줘\n하얗게 쌓인 길 위\n나 혼자 서 있어\n첫눈아 첫눈아\n내 맘을 전해 줘\n아직도 여기서\n널 기다려\n\n[Outro]\n첫눈아 첫눈아\n안녕 내 사랑아\n",
+          "seed": 831001,
+          "style": "Korean, emotional K-pop ballad, piano ballad, soft tender male vocal with breathy delivery and soaring emotional falsetto, gentle grand piano intro, warm lush strings entering on the chorus, soft brushed drums building to a powerful final chorus, wintry nostalgic heartfelt mood, longing lyrical melody, 72 BPM",
+          "title": "First Snow Promise"
+        }
+      },
+      "settings": {
+        "abc_continue": false,
+        "cfg_scale": null,
+        "cot": "full",
+        "duration_seconds": null,
+        "harmony": {
+          "follow_lyrics": true,
+          "on": true,
+          "outside_bonus": 2,
+          "section_strength": 6,
+          "strength": 4
+        },
+        "lora": {
+          "ar": 0.5,
+          "id": "yue2-slider-kpop",
+          "on": false
+        },
+        "output_format": "flac",
+        "seed": 831001,
+        "solver": "midpoint",
+        "transpose": 0,
+        "variants": 4
+      },
+      "style": "Korean, emotional K-pop ballad, piano ballad, soft tender male vocal with breathy delivery and soaring emotional falsetto, gentle grand piano intro, warm lush strings entering on the chorus, soft brushed drums building to a powerful final chorus, wintry nostalgic heartfelt mood, longing lyrical melody, 72 BPM",
+      "title": "First Snow Promise",
+      "updatedAt": "2026-11-10T12:53:56.616Z"
+    }
+  ]
+}

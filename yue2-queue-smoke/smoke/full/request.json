@@ -1,0 +1,9 @@
+{
+  "style": "Instrumental, no vocals, pop ballad, electric piano lead melody, acoustic piano, music box, acoustic guitar, clean electric guitar, strings, warm synth pad, choir pads, cello, violin, fingerstyle bass, drums, slow tempo",
+  "lyrics": "[Intro]\n\n[Verse]\n\n[Verse]\n",
+  "cot": "full",
+  "seed": 2026,
+  "abc": "X:1\nT:\nM:4/4\nL:1/32\nQ:1/4=84\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\n\"C\"z32|\"F\"z32|\nV: Ins\ne8g4e4d16|a8g4e4c16|\n% verse\nV: Vocal\n\"C\"z32|\"Em7\"z32|\"F\"z32|\"G\"z32|\nV: Ins\nz4G8E4G12A4|B12A4G16|z4A8G4F8A8|B12d4e8d8|\n% verse\nV: Vocal\n\"C\"z32|\"Am7\"z32|\nV: Ins\ne8d4c4e16|z4c8B4A8c8|\n",
+  "cfg_scale": null,
+  "id": "smoke-full"
+}

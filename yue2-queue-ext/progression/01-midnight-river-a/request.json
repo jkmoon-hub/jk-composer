@@ -1,0 +1,26 @@
+{
+  "style": "Korean, Japanese city pop inspired, autumn night drive along the river, warm Rhodes electric piano, groovy slap bass, clean funky guitar cutting chords, lush analog synth pads, mellow nostalgic urban night mood, smooth female vocal with soft stacked harmonies, glossy retro 80s production, 108 BPM",
+  "lyrics": "[Intro]\n\n[Verse 1]\n강변 따라 번지는 불빛\n창문 너머 바람이 불어\n낮은 라디오 노래 소리\n이 밤은 아직 끝나지 않아\n\n[Pre-Chorus]\n핸들 위에 손을 얹고\n조금만 더 멀리 가 볼까\n\n[Chorus]\n도시 불빛 물결 위로\nMidnight 이 길을 달려가\n너와 나의 깊은 밤에\nMidnight 멈추지 말아 줘\n\n[Verse 2]\n지난 날은 뒤로 접어 둬\n붉은 신호 잠시 멈춰도\n다리 위로 달이 뜨고\n우린 조금 더 가까워지네\n\n[Pre-Chorus]\n핸들 위에 손을 얹고\n조금만 더 멀리 가 볼까\n\n[Chorus]\n도시 불빛 물결 위로\nMidnight 이 길을 달려가\n너와 나의 깊은 밤에\nMidnight 멈추지 말아 줘\n\n[Bridge]\n창문을 열어 봐\n바람이 불어와\n\n[Chorus]\n도시 불빛 물결 위로\nMidnight 이 길을 달려가\n너와 나의 깊은 밤에\nMidnight 멈추지 말아 줘\n\n[Outro]\nMidnight\n",
+  "cot": "full",
+  "seed": 831001,
+  "abc": null,
+  "cfg_scale": null,
+  "harmony": {
+    "follow_lyrics": true,
+    "progressions": {
+      "chorus": [
+        "Dmaj7",
+        "C#m7",
+        "Bm7",
+        "C#7"
+      ],
+      "verse": [
+        "F#m7",
+        "Bm7",
+        "Dmaj7",
+        "C#7"
+      ]
+    }
+  },
+  "id": "progression-01-midnight-river-a"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "wild-heart-2029",
+  "title": "Wild Heart",
+  "subtitle": "AI 작곡 · English (시드 2029)",
+  "audio": "yue2-out/free-s2029/en_v2/audio.flac",
+  "audioBytes": 42538007,
+  "audioSeconds": 221.6,
+  "bpm": 70,
+  "key": "A",
+  "lines": 52,
+  "alignTop1": 0.864
+}

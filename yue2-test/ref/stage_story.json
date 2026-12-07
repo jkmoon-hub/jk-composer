@@ -1,0 +1,14 @@
+{
+  "gap": "drive",
+  "outro": "outro",
+  "lines": [
+    { "scene": "neonCity" }, { "scene": "stepsRhythm" }, { "scene": "fold" }, { "scene": "moment" },
+    { "scene": "heart", "v": 0 }, { "scene": "spark" },
+    { "scene": "chorus", "v": 0 }, { "scene": "chorus", "v": 1 }, { "scene": "chorus", "v": 2 }, { "scene": "chorus", "v": 3 },
+    { "scene": "mirror" }, { "scene": "focus" }, { "scene": "toss" }, { "scene": "stepsUp" },
+    { "scene": "heart", "v": 1 }, { "scene": "spark" },
+    { "scene": "chorus", "v": 0 }, { "scene": "chorus", "v": 1 }, { "scene": "chorus", "v": 2 }, { "scene": "chorus", "v": 3 },
+    { "scene": "breath" }, { "scene": "replay" },
+    { "scene": "chorus", "v": 4 }, { "scene": "chorus", "v": 5 }, { "scene": "chorus", "v": 6 }, { "scene": "chorus", "v": 5 }
+  ]
+}

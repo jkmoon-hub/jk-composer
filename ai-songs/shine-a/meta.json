@@ -1,0 +1,12 @@
+{
+  "id": "shine-a",
+  "title": "Shine",
+  "subtitle": "AI 작곡 · K-pop 댄스팝",
+  "audio": "yue2-out/shine/shine/a/audio.flac",
+  "audioBytes": 35690124,
+  "audioSeconds": 174.9,
+  "bpm": 125,
+  "key": "Fm",
+  "lines": 0,
+  "alignTop1": 0.836
+}

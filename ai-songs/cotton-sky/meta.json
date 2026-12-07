@@ -1,0 +1,12 @@
+{
+  "id": "cotton-sky",
+  "title": "Cotton Sky",
+  "subtitle": "AI 작곡 · 한영 혼합(가창 표기) · 솔로",
+  "audio": "yue2-out/cotton-solo/cotton_sky_solo.flac",
+  "audioBytes": 36393446,
+  "audioSeconds": 176.2,
+  "bpm": 132,
+  "key": "D",
+  "lines": 49,
+  "alignTop1": 0.822
+}

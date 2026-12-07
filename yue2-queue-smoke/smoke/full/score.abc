@@ -1,0 +1,23 @@
+X:1
+T:
+M:4/4
+L:1/32
+Q:1/4=84
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:C
+% intro
+V: Vocal
+"C"z32|"F"z32|
+V: Ins
+e8g4e4d16|a8g4e4c16|
+% verse
+V: Vocal
+"C"z32|"Em7"z32|"F"z32|"G"z32|
+V: Ins
+z4G8E4G12A4|B12A4G16|z4A8G4F8A8|B12d4e8d8|
+% verse
+V: Vocal
+"C"z32|"Am7"z32|
+V: Ins
+e8d4c4e16|z4c8B4A8c8|
